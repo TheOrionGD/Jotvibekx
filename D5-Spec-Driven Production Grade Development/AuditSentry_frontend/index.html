@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manager Approval Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: hsl(222, 47%, 7%);
+            --card-bg: hsla(220, 40%, 12%, 0.45);
+            --card-border: hsla(220, 20%, 95%, 0.08);
+            --card-hover-border: hsla(220, 40%, 95%, 0.18);
+            --text-primary: hsl(0, 0%, 95%);
+            --text-secondary: hsl(215, 20%, 65%);
+            --accent-primary: hsl(263, 85%, 65%);
+            --accent-glow: hsla(263, 85%, 65%, 0.15);
+            
+            --success: hsl(150, 70%, 45%);
+            --success-glow: hsla(150, 70%, 45%, 0.15);
+            --danger: hsl(355, 75%, 55%);
+            --danger-glow: hsla(355, 75%, 55%, 0.15);
+            --warning: hsl(38, 92%, 58%);
+            --warning-glow: hsla(38, 92%, 58%, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, hsla(263, 80%, 40%, 0.18) 0%, transparent 45%),
+                radial-gradient(circle at 90% 80%, hsla(193, 80%, 40%, 0.18) 0%, transparent 45%);
+            background-attachment: fixed;
+        }
+
+        header {
+            padding: 40px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid hsla(220, 20%, 95%, 0.05);
+            background: hsla(222, 47%, 4%, 0.3);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo-section h1 {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #fff 0%, hsl(215, 20%, 75%) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-section p {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        .stats-container {
+            display: flex;
+            gap: 20px;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            padding: 10px 20px;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 100px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .stat-card .value {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .stat-card .label {
+            font-size: 11px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 2px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 5%;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-primary);
+        }
+
+        .section-title span.badge {
+            background: var(--accent-glow);
+            color: var(--accent-primary);
+            border: 1px solid hsla(263, 85%, 65%, 0.25);
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* Grid Layout */
+        .approval-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 24px;
+        }
+
+        /* Glassmorphic Card */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 18px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 100% 0%, hsla(263, 85%, 65%, 0.05) 0%, transparent 60%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--card-hover-border);
+            box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.35);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+
+        .submitter-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .submitter-email {
+            font-weight: 600;
+            font-size: 15px;
+            color: hsl(193, 85%, 65%);
+        }
+
+        .expense-date {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .category-badge {
+            background: hsla(215, 20%, 65%, 0.1);
+            border: 1px solid hsla(215, 20%, 65%, 0.15);
+            color: var(--text-primary);
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .card-body {
+            margin-bottom: 24px;
+        }
+
+        .amount-display {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: baseline;
+            gap: 2px;
+        }
+
+        .amount-display span {
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .description-text {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            min-height: 44px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 14px;
+        }
+
+        .redacted-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 10px;
+        }
+
+        .redacted-pill {
+            font-size: 10px;
+            background: hsla(355, 75%, 55%, 0.1);
+            border: 1px solid hsla(355, 75%, 55%, 0.2);
+            color: hsl(355, 80%, 70%);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: auto;
+        }
+
+        .btn {
+            border: none;
+            outline: none;
+            padding: 12px 18px;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            flex: 1;
+        }
+
+        .btn-approve {
+            background: linear-gradient(135deg, hsl(150, 70%, 40%) 0%, hsl(175, 70%, 35%) 100%);
+            color: #fff;
+            box-shadow: 0 4px 15px var(--success-glow);
+        }
+
+        .btn-approve:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px 0 hsla(150, 70%, 45%, 0.35);
+            background: linear-gradient(135deg, hsl(150, 70%, 43%) 0%, hsl(175, 70%, 38%) 100%);
+        }
+
+        .btn-reject {
+            background: transparent;
+            border: 1px solid hsla(355, 75%, 55%, 0.35);
+            color: hsl(355, 75%, 65%);
+        }
+
+        .btn-reject:hover:not(:disabled) {
+            background: hsla(355, 75%, 55%, 0.1);
+            border-color: var(--danger);
+            color: var(--text-primary);
+        }
+
+        .btn-review {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: var(--text-primary);
+            flex: 0 0 50px;
+            padding: 0;
+            width: 50px;
+            height: 46px;
+        }
+
+        .btn-review:hover:not(:disabled) {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+
+        /* Slide-out Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(4, 7, 13, 0.5);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 999;
+        }
+
+        .modal-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-sidebar {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 550px;
+            max-width: 95%;
+            height: 100%;
+            background: hsla(222, 47%, 5%, 0.85);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border-left: 1px solid hsla(220, 20%, 95%, 0.08);
+            box-shadow: -10px 0 40px rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            transform: translateX(100%);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-sidebar.open {
+            transform: translateX(0);
+        }
+
+        .modal-header {
+            padding: 30px;
+            border-bottom: 1px solid hsla(220, 20%, 95%, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title h2 {
+            font-size: 20px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .modal-title p {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        .close-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 24px;
+            cursor: pointer;
+            transition: color 0.2s;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-btn:hover {
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .modal-content {
+            padding: 30px;
+            overflow-y: auto;
+            flex: 1;
+            line-height: 1.6;
+        }
+
+        /* Review Content Styling */
+        .review-section {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .review-section h3 {
+            font-size: 15px;
+            color: var(--accent-primary);
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+
+        .review-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 14px;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.05);
+            padding-bottom: 8px;
+        }
+
+        .review-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .review-label {
+            color: var(--text-secondary);
+        }
+
+        .review-value {
+            font-weight: 500;
+        }
+
+        .risk-badge {
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .risk-badge.high {
+            background: hsla(355, 75%, 55%, 0.15);
+            color: hsl(355, 80%, 70%);
+            border: 1px solid hsla(355, 75%, 55%, 0.25);
+        }
+
+        .risk-badge.medium {
+            background: hsla(38, 92%, 58%, 0.15);
+            color: hsl(38, 90%, 70%);
+            border: 1px solid hsla(38, 92%, 58%, 0.25);
+        }
+
+        .risk-badge.low {
+            background: hsla(150, 70%, 45%, 0.15);
+            color: hsl(150, 75%, 70%);
+            border: 1px solid hsla(150, 70%, 45%, 0.25);
+        }
+
+        .markdown-body {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .markdown-body h2, .markdown-body h3 {
+            color: var(--text-primary);
+            margin-top: 15px;
+            margin-bottom: 8px;
+        }
+
+        .markdown-body p {
+            margin-bottom: 12px;
+        }
+
+        .markdown-body li {
+            margin-left: 20px;
+            margin-bottom: 6px;
+        }
+
+        /* Loading / Empty States */
+        .empty-state, .loading-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 80px 20px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 18px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            max-width: 500px;
+            margin: 40px auto;
+        }
+
+        .empty-state h3, .loading-state h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .empty-state p, .loading-state p {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        /* Spinner & Keyframes */
+        .spinner {
+            animation: rotate 2s linear infinite;
+            width: 20px;
+            height: 20px;
+        }
+
+        .spinner .path {
+            stroke: currentColor;
+            stroke-linecap: round;
+            animation: dash 1.5s ease-in-out infinite;
+        }
+
+        @keyframes rotate {
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes dash {
+            0% {
+                stroke-dasharray: 1, 150;
+                stroke-dashoffset: 0;
+            }
+            50% {
+                stroke-dasharray: 90, 150;
+                stroke-dashoffset: -35;
+            }
+            100% {
+                stroke-dasharray: 90, 150;
+                stroke-dashoffset: -124;
+            }
+        }
+
+        .global-loader {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            border: 3px solid rgba(255,255,255,.05);
+            border-radius: 50%;
+            border-top-color: var(--accent-primary);
+            animation: rotate 1s ease-in-out infinite;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-section">
+            <h1>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+                Manager Portal
+            </h1>
+            <p>Expense Agent Human-in-the-Loop Reviews</p>
+        </div>
+        <div class="stats-container">
+            <div class="stat-card">
+                <span class="value" id="stats-pending">0</span>
+                <span class="label">Pending</span>
+            </div>
+            <div class="stat-card">
+                <span class="value" id="stats-approved">0</span>
+                <span class="label">Approved</span>
+            </div>
+            <div class="stat-card">
+                <span class="value" id="stats-rejected">0</span>
+                <span class="label">Rejected</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="section-title">
+            <h2>Pending Manager Approvals</h2>
+            <span class="badge" id="badge-count">0</span>
+        </div>
+
+        <div class="approval-grid" id="approval-grid">
+            <div class="loading-state" id="loading-indicator">
+                <div class="global-loader"></div>
+                <h3>Fetching pending approvals...</h3>
+                <p>Connecting to Vertex AI Session Service</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Side Slide-out Modal -->
+    <div class="modal-overlay" id="modal-overlay"></div>
+    <div class="modal-sidebar" id="modal-sidebar">
+        <div class="modal-header">
+            <div class="modal-title">
+                <h2>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    </svg>
+                    Compliance Review Report
+                </h2>
+                <p id="modal-session-id">Session: -</p>
+            </div>
+            <button class="close-btn" id="close-modal">&times;</button>
+        </div>
+        <div class="modal-content" id="modal-content">
+            <!-- Rendered review text -->
+        </div>
+    </div>
+
+    <script>
+        let pendingList = [];
+        let statsApproved = parseInt(localStorage.getItem('stats_approved') || '0');
+        let statsRejected = parseInt(localStorage.getItem('stats_rejected') || '0');
+
+        function updateStatsUI() {
+            document.getElementById('stats-approved').textContent = statsApproved;
+            document.getElementById('stats-rejected').textContent = statsRejected;
+        }
+
+        // Initialize Stats
+        updateStatsUI();
+
+        // Fetch Pending Approvals
+        async function fetchPendingApprovals() {
+            const grid = document.getElementById('approval-grid');
+            const badge = document.getElementById('badge-count');
+            const statsPending = document.getElementById('stats-pending');
+
+            try {
+                const response = await fetch('/api/pending');
+                if (!response.ok) throw new Error('Failed to fetch pending requests');
+                
+                pendingList = await response.json();
+                
+                // Update header counts
+                badge.textContent = pendingList.length;
+                statsPending.textContent = pendingList.length;
+                
+                if (pendingList.length === 0) {
+                    grid.innerHTML = `
+                        <div class="empty-state">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 15px;">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                            </svg>
+                            <h3>All Caught Up!</h3>
+                            <p>No expenses are currently waiting for manager approval.</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                grid.innerHTML = '';
+                pendingList.forEach(item => {
+                    const card = createCardElement(item);
+                    grid.appendChild(card);
+                });
+
+            } catch (err) {
+                console.error(err);
+                grid.innerHTML = `
+                    <div class="empty-state" style="border-color: var(--danger-glow);">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--danger)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 15px;">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="8" x2="12" y2="12"></line>
+                            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                        </svg>
+                        <h3 style="color: var(--danger);">Connection Error</h3>
+                        <p>Could not fetch sessions from Vertex AI. Ensure your environment variables and GCP credentials are correct.</p>
+                    </div>
+                `;
+            }
+        }
+
+        function createCardElement(item) {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.id = `card-${item.session_id}`;
+
+            const amount = parseFloat(item.expense.amount || 0).toFixed(2);
+            const submitter = item.expense.submitter || 'unknown@acme.com';
+            const category = item.expense.category || 'general';
+            const description = item.expense.description || 'No description provided';
+            const date = item.expense.date || new Date().toISOString().split('T')[0];
+            const redacted = item.expense.redacted_categories || [];
+
+            let redactedHTML = '';
+            if (redacted.length > 0) {
+                redactedHTML = `<div class="redacted-info">` +
+                    redacted.map(r => `<span class="redacted-pill">Redacted ${r}</span>`).join('') +
+                    `</div>`;
+            }
+
+            card.innerHTML = `
+                <div>
+                    <div class="card-header">
+                        <div class="submitter-info">
+                            <span class="submitter-email">${submitter}</span>
+                            <span class="expense-date">${date}</span>
+                        </div>
+                        <span class="category-badge">${category}</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="amount-display">
+                            <span>$</span>${amount}
+                        </div>
+                        <p class="description-text">${description}</p>
+                        ${redactedHTML}
+                    </div>
+                </div>
+                <div class="card-actions">
+                    <button class="btn btn-reject" onclick="processAction('${item.session_id}', '${item.interrupt_id}', false, this)">
+                        Reject
+                    </button>
+                    <button class="btn btn-approve" onclick="processAction('${item.session_id}', '${item.interrupt_id}', true, this)">
+                        Approve
+                    </button>
+                    <button class="btn btn-review" onclick="openReviewModal('${item.session_id}')" title="View Compliance Review">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        </svg>
+                    </button>
+                </div>
+            `;
+            return card;
+        }
+
+        // Parse basic Markdown helper
+        function parseMarkdown(text) {
+            if (!text) return '<p class="text-secondary">No automated compliance review report available for this session.</p>';
+            let html = text;
+            
+            // Basic escaping
+            html = html.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+            
+            // Formatting rules
+            html = html.replace(/^### (.*$)/gim, '<h3>$1</h3>');
+            html = html.replace(/^## (.*$)/gim, '<h2>$1</h2>');
+            html = html.replace(/^# (.*$)/gim, '<h1>$1</h1>');
+            html = html.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+            html = html.replace(/^\*\s(.*$)/gim, '<li>$1</li>');
+            html = html.replace(/^\-\s(.*$)/gim, '<li>$1</li>');
+            
+            // Process lines
+            return html.split('\n').map(line => {
+                if (line.trim().startsWith('<li>') || line.trim().startsWith('<h3>') || line.trim().startsWith('<h2>') || line.trim().startsWith('<h1>')) {
+                    return line;
+                }
+                if (line.trim() === '') return '';
+                return `<p>${line}</p>`;
+            }).join('\n');
+        }
+
+        function openReviewModal(sessionId) {
+            const item = pendingList.find(i => i.session_id === sessionId);
+            if (!item) return;
+
+            document.getElementById('modal-session-id').textContent = `Session: ${sessionId}`;
+            const modalContent = document.getElementById('modal-content');
+
+            // Build dynamic metadata section first
+            let riskLevel = 'unknown';
+            let riskClass = '';
+            
+            // Try to guess risk level from compliance report
+            const reportLower = (item.compliance_review || '').toLowerCase();
+            if (reportLower.includes('risk level: high') || reportLower.includes('risk: high')) {
+                riskLevel = 'high';
+                riskClass = 'high';
+            } else if (reportLower.includes('risk level: medium') || reportLower.includes('risk: medium')) {
+                riskLevel = 'medium';
+                riskClass = 'medium';
+            } else if (reportLower.includes('risk level: low') || reportLower.includes('risk: low')) {
+                riskLevel = 'low';
+                riskClass = 'low';
+            }
+
+            const formattedMarkdown = parseMarkdown(item.compliance_review);
+            
+            modalContent.innerHTML = `
+                <div class="review-section">
+                    <h3>Summary Details</h3>
+                    <div class="review-item">
+                        <span class="review-label">Submitter</span>
+                        <span class="review-value">${item.expense.submitter || 'unknown'}</span>
+                    </div>
+                    <div class="review-item">
+                        <span class="review-label">Amount</span>
+                        <span class="review-value" style="font-weight: 700; color: #fff;">$${parseFloat(item.expense.amount || 0).toFixed(2)}</span>
+                    </div>
+                    <div class="review-item">
+                        <span class="review-label">Category</span>
+                        <span class="review-value" style="text-transform: uppercase;">${item.expense.category || 'general'}</span>
+                    </div>
+                    <div class="review-item">
+                        <span class="review-label">Auto-detected Risk</span>
+                        <span class="risk-badge ${riskClass}">${riskLevel}</span>
+                    </div>
+                </div>
+                <div class="markdown-body">
+                    ${formattedMarkdown}
+                </div>
+            `;
+
+            document.getElementById('modal-overlay').classList.add('open');
+            document.getElementById('modal-sidebar').classList.add('open');
+        }
+
+        function closeModal() {
+            document.getElementById('modal-overlay').classList.remove('open');
+            document.getElementById('modal-sidebar').classList.remove('open');
+        }
+
+        document.getElementById('close-modal').addEventListener('click', closeModal);
+        document.getElementById('modal-overlay').addEventListener('click', closeModal);
+
+        async function processAction(sessionId, interruptId, approved, buttonEl) {
+            const card = document.getElementById(`card-${sessionId}`);
+            const buttons = card.querySelectorAll('.btn');
+            
+            // Disable actions and show spinner
+            buttons.forEach(btn => btn.disabled = true);
+            
+            const originalHTML = buttonEl.innerHTML;
+            buttonEl.innerHTML = `
+                <svg class="spinner" viewBox="0 0 50 50">
+                    <circle class="path" cx="25" cy="25" r="20" fill="none" stroke-width="5"></circle>
+                </svg>
+                Processing...
+            `;
+
+            try {
+                const response = await fetch(`/api/action/${sessionId}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ approved, interrupt_id: interruptId })
+                });
+
+                if (!response.ok) throw new Error('API action call failed');
+
+                // Update counts local tracking
+                if (approved) {
+                    statsApproved++;
+                    localStorage.setItem('stats_approved', statsApproved);
+                } else {
+                    statsRejected++;
+                    localStorage.setItem('stats_rejected', statsRejected);
+                }
+                updateStatsUI();
+
+                // Animate card removal
+                card.style.opacity = '0';
+                card.style.transform = 'scale(0.9) translateY(10px)';
+                setTimeout(() => {
+                    card.remove();
+                    fetchPendingApprovals(); // Refresh count
+                }, 400);
+
+            } catch (err) {
+                console.error(err);
+                alert(`Error completing action: ${err.message}`);
+                // Re-enable actions on failure
+                buttons.forEach(btn => btn.disabled = false);
+                buttonEl.innerHTML = originalHTML;
+            }
+        }
+
+        // Auto fetch on page load
+        window.addEventListener('DOMContentLoaded', fetchPendingApprovals);
+    </script>
+</body>
+</html>

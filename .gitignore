@@ -1,0 +1,232 @@
+# =========================================================================
+# Kaggle AI Agent Intensive Course - Master .gitignore
+# Root Workspace: g:/Kaggle/Kaggle
+# =========================================================================
+
+# -------------------------------------------------------------------------
+# 1. Day-Specific Project Directories & Sub-Project Targets
+# -------------------------------------------------------------------------
+
+### Day 1: Introduction to Agents & Vibe Coding
+# Project: Atmospheric Simulator (Node / Vite / TypeScript / HTML)
+D1-Introduction\ to\ Agents\ \&\ Vibe\ Coding/Atmospheric\ Simulator/node_modules/
+D1-Introduction\ to\ Agents\ \&\ Vibe\ Coding/Atmospheric\ Simulator/dist/
+
+### Day 2: Agent Tools & Interoperability
+# Project: Skyhook (Python)
+D2-Agent\ Tools\ \&\ Interoperability/Skyhook/__pycache__/
+D2-Agent\ Tools\ \&\ Interoperability/Skyhook/*.py[cod]
+
+### Day 3: Agent Skills
+# Project: Zephyr Weather Assistant (Python + uv)
+D3-Agent\ Skills/Zephyr_Weather_Assistant/.env
+D3-Agent\ Skills/Zephyr_Weather_Assistant/.venv/
+D3-Agent\ Skills/Zephyr_Weather_Assistant/__pycache__/
+D3-Agent\ Skills/Zephyr_Weather_Assistant/tests/__pycache__/
+
+# Project: git_test (Python)
+D3-Agent\ Skills/git_test/__pycache__/
+
+# Project: antigravity-skills (Git skills / tutorials)
+D3-Agent\ Skills/antigravity-skills/**/__pycache__/
+
+### Day 4: Vibe Coding Agent Security and Evaluation
+# Project: ambient-expense-agent (Python + uv)
+D4-Vibe\ Coding\ Agent\ Security\ and\ Evaluation/ambient-expense-agent/.env
+D4-Vibe\ Coding\ Agent\ Security\ and\ Evaluation/ambient-expense-agent/.venv/
+D4-Vibe\ Coding\ Agent\ Security\ and\ Evaluation/ambient-expense-agent/.google-agents-cli/
+D4-Vibe\ Coding\ Agent\ Security\ and\ Evaluation/ambient-expense-agent/.pytest_cache/
+D4-Vibe\ Coding\ Agent\ Security\ and\ Evaluation/ambient-expense-agent/artifacts/
+
+# Project: shopping-assistant (Python + uv)
+D4-Vibe\ Coding\ Agent\ Security\ and\ Evaluation/shopping-assistant/.env
+D4-Vibe\ Coding\ Agent\ Security\ and\ Evaluation/shopping-assistant/.venv/
+D4-Vibe\ Coding\ Agent\ Security\ and\ Evaluation/shopping-assistant/.pytest_cache/
+D4-Vibe\ Coding\ Agent\ Security\ and\ Evaluation/shopping-assistant/.ruff_cache/
+D4-Vibe\ Coding\ Agent\ Security\ and\ Evaluation/shopping-assistant/deployment/__pycache__/
+
+### Day 5: Spec-Driven Production Grade Development
+# Project: AuditSentry (Python + uv)
+D5-Spec-Driven\ Production\ Grade\ Development/AuditSentry/.env
+D5-Spec-Driven\ Production\ Grade\ Development/AuditSentry/.venv/
+D5-Spec-Driven\ Production\ Grade\ Development/AuditSentry/.google-agents-cli/
+D5-Spec-Driven\ Production\ Grade\ Development/AuditSentry/.pytest_cache/
+D5-Spec-Driven\ Production\ Grade\ Development/AuditSentry/artifacts/
+
+# Project: AuditSentry Frontend (Python / FastAPI / HTML)
+D5-Spec-Driven\ Production\ Grade\ Development/AuditSentry_frontend/__pycache__/
+
+
+# -------------------------------------------------------------------------
+# 2. General Python Environment & Artifacts
+# -------------------------------------------------------------------------
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*.pyc
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Type checking / Linting
+.ty/
+.pyre/
+
+# Environments & Virtual Environments
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.venv
+.venv*
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Django & Flask specific ignores
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+instance/
+.webassets-cache
+
+# IPython & SageMath
+profile_default/
+ipython_config.py
+*.sage.py
+
+# Python Packaging & Dependency Managers (Poetry, Pipenv, uv)
+Pipfile.lock
+Pipfile
+__pypackages__/
+
+
+# -------------------------------------------------------------------------
+# 3. Node.js & Frontend Environment
+# -------------------------------------------------------------------------
+**/node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.eslintcache
+.tsbuildinfo
+out-tsc/
+bazel-out/
+
+
+# -------------------------------------------------------------------------
+# 4. Agent CLI, Vector Stores & Course Specifics
+# -------------------------------------------------------------------------
+.google-agents-cli/
+.agents-cli-scripts/
+.persist_vector_store/
+.saved_chats/
+.locust_env
+my_env.tfvars
+tools/a2a-inspector/
+.adk/
+adk/
+tests/load_test/.results/*.html
+tests/load_test/.results/*.csv
+.agents
+.agents/
+.agent/
+agent/
+agents/
+.antigravity/
+.antigravity-cli/
+antigravity-cli/
+dependencies/
+.dependencies/
+
+# -------------------------------------------------------------------------
+# 5. IDEs, Editors & OS Files
+# -------------------------------------------------------------------------
+# macOS System Files
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+
+# Windows System Files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# Visual Studio Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.history/
+
+# PyCharm / IntelliJ
+.idea/
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
