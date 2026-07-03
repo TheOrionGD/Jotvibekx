@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Trifecta Agent — 5-Day AI Agents Intensive Journal</title>
   
+  <!-- Favicon Link -->
+  <link rel="icon" type="image/png" href="favicon.png">
+  
   <!-- Modern Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -258,6 +261,42 @@
     .nav-link.active {
       color: var(--primary);
       background: var(--primary-glow);
+    }
+
+    /* Purpose Disclaimer Banner */
+    .disclaimer-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1.25rem;
+      background: rgba(239, 246, 255, 0.8);
+      border: 1px solid rgba(191, 219, 254, 0.8);
+      border-radius: var(--radius-md);
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .disclaimer-icon {
+      color: var(--primary);
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      margin-top: 2px;
+    }
+    .disclaimer-icon svg {
+      width: 100%;
+      height: 100%;
+    }
+    .disclaimer-content h4 {
+      font-family: var(--font-heading);
+      color: var(--text-primary);
+      font-size: 1rem;
+      font-weight: 650;
+      margin-bottom: 0.25rem;
+    }
+    .disclaimer-content p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
     }
 
     /* Hero Section */
@@ -852,6 +891,73 @@
       color: var(--text-secondary);
     }
 
+    /* Code Explorer Grid Box */
+    .code-explorer-box {
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px dashed var(--border-card);
+    }
+    .code-explorer-box h4 {
+      font-family: var(--font-heading);
+      color: var(--text-primary);
+      font-size: 1.1rem;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .code-explorer-box h4 svg {
+      width: 20px;
+      height: 20px;
+      color: var(--primary);
+    }
+    .file-link-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+    @media (min-width: 640px) {
+      .file-link-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    .file-link-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 1rem;
+      background: white;
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      color: var(--text-secondary);
+      transition: all 0.2s ease;
+      box-shadow: var(--shadow-sm);
+    }
+    .file-link-item:hover {
+      border-color: var(--primary-light);
+      background: var(--primary-glow);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      color: var(--primary-hover);
+    }
+    .file-icon {
+      font-size: 1.25rem;
+      line-height: 1;
+    }
+    .file-details {
+      display: flex;
+      flex-direction: column;
+    }
+    .file-name {
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+    .file-desc {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
     /* Interactive Skills Growth Tracker */
     .skills-tracker-box {
       margin-top: 2rem;
@@ -1357,6 +1463,21 @@
       </nav>
     </header>
 
+    <!-- Purpose Disclaimer Banner -->
+    <div class="disclaimer-banner">
+      <div class="disclaimer-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="16" x2="12" y2="12"></line>
+          <line x1="12" y1="8" x2="12.01" y2="8"></line>
+        </svg>
+      </div>
+      <div class="disclaimer-content">
+        <h4>Course Showcase & Documentation</h4>
+        <p>This webpage is designed solely to help readers understand and review the daily assignments, technical challenges, and architecture tasks completed by <strong>Team Trifecta Agent</strong> during the 5-Day AI Agents Intensive. It serves as an interactive walkthrough of the team's achievements and codebase structures.</p>
+      </div>
+    </div>
+
     <!-- Main Content Dynamic Panels -->
 
     <!-- TAB 1: OVERVIEW & TEAM -->
@@ -1601,6 +1722,37 @@
               <span class="tech-pill">HTML5 Canvas</span>
               <span class="tech-pill">Tailwind CSS v4</span>
             </div>
+
+            <!-- Code Explorer -->
+            <div class="code-explorer-box">
+              <h4>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+                Key Code Files
+              </h4>
+              <div class="file-link-grid">
+                <a href="file:///g:/Kaggle/Kaggle/D1-Introduction%20to%20Agents%20%26%20Vibe%20Coding/Atmospheric/src/App.tsx" class="file-link-item">
+                  <div class="file-icon">⚛️</div>
+                  <div class="file-details">
+                    <span class="file-name">App.tsx</span>
+                    <span class="file-desc">Vite & React simulation dashboard logic</span>
+                  </div>
+                </a>
+                <a href="file:///g:/Kaggle/Kaggle/D1-Introduction%20to%20Agents%20%26%20Vibe%20Coding/Atmospheric/src/components/AtmosphereCanvas.tsx" class="file-link-item">
+                  <div class="file-icon">🎨</div>
+                  <div class="file-details">
+                    <span class="file-name">AtmosphereCanvas.tsx</span>
+                    <span class="file-desc">High-frequency canvas animation ref layout</span>
+                  </div>
+                </a>
+                <a href="file:///g:/Kaggle/Kaggle/D1-Introduction%20to%20Agents%20%26%20Vibe%20Coding/Atmospheric/src/types.ts" class="file-link-item">
+                  <div class="file-icon">📝</div>
+                  <div class="file-details">
+                    <span class="file-name">types.ts</span>
+                    <span class="file-desc">Simulation interface parameters and types</span>
+                  </div>
+                </a>
+              </div>
+            </div>
           </div>
 
           <!-- Day 2 Panel -->
@@ -1664,6 +1816,23 @@
               <span class="tech-pill">OAuth2 InstalledAppFlow</span>
               <span class="tech-pill">Chunked Streaming</span>
               <span class="tech-pill">Google Cloud Console</span>
+            </div>
+
+            <!-- Code Explorer -->
+            <div class="code-explorer-box">
+              <h4>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+                Key Code Files
+              </h4>
+              <div class="file-link-grid">
+                <a href="file:///g:/Kaggle/Kaggle/D2-Agent%20Tools%20%26%20Interoperability/Skyhook/upload_to_drive.py" class="file-link-item">
+                  <div class="file-icon">🐍</div>
+                  <div class="file-details">
+                    <span class="file-name">upload_to_drive.py</span>
+                    <span class="file-desc">Google Drive resumable OAuth2 upload script</span>
+                  </div>
+                </a>
+              </div>
             </div>
           </div>
 
@@ -1729,6 +1898,44 @@
               <span class="tech-pill">OpenTelemetry Traces</span>
               <span class="tech-pill">SQLParser Validation</span>
               <span class="tech-pill">YAML Frontmatter</span>
+            </div>
+
+            <!-- Code Explorer -->
+            <div class="code-explorer-box">
+              <h4>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+                Key Code Files
+              </h4>
+              <div class="file-link-grid">
+                <a href="file:///g:/Kaggle/Kaggle/D3-Agent%20Skills/Zephyr%20Weather%20Assistant/agent.py" class="file-link-item">
+                  <div class="file-icon">🤖</div>
+                  <div class="file-details">
+                    <span class="file-name">agent.py</span>
+                    <span class="file-desc">FastAPI Weather Assistant ReAct routing agent</span>
+                  </div>
+                </a>
+                <a href="file:///g:/Kaggle/Kaggle/D3-Agent%20Skills/Zephyr%20Weather%20Assistant/telemetry.py" class="file-link-item">
+                  <div class="file-icon">📊</div>
+                  <div class="file-details">
+                    <span class="file-name">telemetry.py</span>
+                    <span class="file-desc">OTel trace capture filter endpoints configuration</span>
+                  </div>
+                </a>
+                <a href="file:///g:/Kaggle/Kaggle/D3-Agent%20Skills/.agents/skills/git-commit-formatter/SKILL.md" class="file-link-item">
+                  <div class="file-icon">🛠️</div>
+                  <div class="file-details">
+                    <span class="file-name">git-commit-formatter</span>
+                    <span class="file-desc">YAML frontmatter skill declaration and prompt</span>
+                  </div>
+                </a>
+                <a href="file:///g:/Kaggle/Kaggle/D3-Agent%20Skills/.agents/skills/sql-schema-validator/SKILL.md" class="file-link-item">
+                  <div class="file-icon">💾</div>
+                  <div class="file-details">
+                    <span class="file-name">sql-schema-validator</span>
+                    <span class="file-desc">SQL schema checking parser tool skills mapping</span>
+                  </div>
+                </a>
+              </div>
             </div>
           </div>
 
@@ -1796,6 +2003,44 @@
               <span class="tech-pill">Pub/Sub Payload</span>
               <span class="tech-pill">Zero Trust Rules</span>
             </div>
+
+            <!-- Code Explorer -->
+            <div class="code-explorer-box">
+              <h4>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+                Key Code Files
+              </h4>
+              <div class="file-link-grid">
+                <a href="file:///g:/Kaggle/Kaggle/D4-Vibe%20Coding%20Agent%20Security%20and%20Evaluation/shopping-assistant/app/security.py" class="file-link-item">
+                  <div class="file-icon">🛡️</div>
+                  <div class="file-details">
+                    <span class="file-name">security.py</span>
+                    <span class="file-desc">PIN/SSN regex scrubbing and heuristic filters</span>
+                  </div>
+                </a>
+                <a href="file:///g:/Kaggle/Kaggle/D4-Vibe%20Coding%20Agent%20Security%20and%20Evaluation/shopping-assistant/.agents/scripts/validate_tool_call.py" class="file-link-item">
+                  <div class="file-icon">⚙️</div>
+                  <div class="file-details">
+                    <span class="file-name">validate_tool_call.py</span>
+                    <span class="file-desc">PreToolUse shell intercept arguments verification</span>
+                  </div>
+                </a>
+                <a href="file:///g:/Kaggle/Kaggle/D4-Vibe%20Coding%20Agent%20Security%20and%20Evaluation/shopping-assistant/.agents/config/hooks.json" class="file-link-item">
+                  <div class="file-icon">🔗</div>
+                  <div class="file-details">
+                    <span class="file-name">hooks.json</span>
+                    <span class="file-desc">Binding validation scripts to runner tools</span>
+                  </div>
+                </a>
+                <a href="file:///g:/Kaggle/Kaggle/D4-Vibe%20Coding%20Agent%20Security%20and%20Evaluation/shopping-assistant/.semgrep/rules.yaml" class="file-link-item">
+                  <div class="file-icon">⚠️</div>
+                  <div class="file-details">
+                    <span class="file-name">rules.yaml</span>
+                    <span class="file-desc">Pre-commit static Semgrep key leakage checks</span>
+                  </div>
+                </a>
+              </div>
+            </div>
           </div>
 
           <!-- Day 5 Panel -->
@@ -1861,6 +2106,51 @@
               <span class="tech-pill">State Resumption</span>
               <span class="tech-pill">Uvicorn Port Routing</span>
               <span class="tech-pill">Human-in-the-Loop</span>
+            </div>
+
+            <!-- Code Explorer -->
+            <div class="code-explorer-box">
+              <h4>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+                Key Code Files
+              </h4>
+              <div class="file-link-grid">
+                <a href="file:///g:/Kaggle/Kaggle/D5-Spec-Driven%20Production%20Grade%20Development/AuditSentry/expense_agent/agent.py" class="file-link-item">
+                  <div class="file-icon">⚡</div>
+                  <div class="file-details">
+                    <span class="file-name">agent.py</span>
+                    <span class="file-desc">ADK workflow conditional execution graph</span>
+                  </div>
+                </a>
+                <a href="file:///g:/Kaggle/Kaggle/D5-Spec-Driven%20Production%20Grade%20Development/AuditSentry/expense_agent/fast_api_app.py" class="file-link-item">
+                  <div class="file-icon">🌐</div>
+                  <div class="file-details">
+                    <span class="file-name">fast_api_app.py</span>
+                    <span class="file-desc">FastAPI webhook receiver endpoint</span>
+                  </div>
+                </a>
+                <a href="file:///g:/Kaggle/Kaggle/D5-Spec-Driven%20Production%20Grade%20Development/AuditSentry_frontend/main.py" class="file-link-item">
+                  <div class="file-icon">💻</div>
+                  <div class="file-details">
+                    <span class="file-name">main.py</span>
+                    <span class="file-desc">Uvicorn manager UI backend state resumption server</span>
+                  </div>
+                </a>
+                <a href="file:///g:/Kaggle/Kaggle/D5-Spec-Driven%20Production%20Grade%20Development/AuditSentry/expense_agent/app_utils/services.py" class="file-link-item">
+                  <div class="file-icon">📁</div>
+                  <div class="file-details">
+                    <span class="file-name">services.py</span>
+                    <span class="file-desc">SQLite shared WAL connection session provider</span>
+                  </div>
+                </a>
+                <a href="file:///g:/Kaggle/Kaggle/D5-Spec-Driven%20Production%20Grade%20Development/AuditSentry_frontend/index.html" class="file-link-item">
+                  <div class="file-icon">🕸️</div>
+                  <div class="file-details">
+                    <span class="file-name">index.html</span>
+                    <span class="file-desc">Glassmorphic manager approval form portal</span>
+                  </div>
+                </a>
+              </div>
             </div>
           </div>
 
