@@ -1,0 +1,1888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trifecta Agent — 5-Day AI Agents Intensive Journal</title>
+  
+  <!-- Modern Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  
+  <!-- CSS Styles -->
+  <style>
+    :root {
+      --bg-main: #f3f4f6;
+      --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+      --bg-card: rgba(255, 255, 255, 0.85);
+      --bg-card-hover: rgba(255, 255, 255, 0.95);
+      --border-card: rgba(226, 232, 240, 0.8);
+      --border-accent: rgba(79, 70, 229, 0.2);
+      
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-light: #818cf8;
+      --primary-glow: rgba(79, 70, 229, 0.15);
+      
+      --secondary: #0ea5e9;
+      --secondary-glow: rgba(14, 165, 233, 0.15);
+      
+      --success: #10b981;
+      --success-glow: rgba(16, 185, 129, 0.15);
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 24px;
+      --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.04), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
+      --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+      
+      --font-heading: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-code: 'Fira Code', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg-gradient);
+      color: var(--text-secondary);
+      min-height: 100vh;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Scrollbar Styling */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 6px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    /* Background Blobs */
+    .bg-blobs {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.4;
+    }
+    
+    .blob-1 {
+      top: -10%;
+      left: 10%;
+      width: 400px;
+      height: 400px;
+      background: var(--primary-light);
+    }
+    
+    .blob-2 {
+      top: 30%;
+      right: -5%;
+      width: 500px;
+      height: 500px;
+      background: var(--secondary);
+    }
+    
+    .blob-3 {
+      bottom: 10%;
+      left: -10%;
+      width: 450px;
+      height: 450px;
+      background: var(--success);
+      opacity: 0.2;
+    }
+
+    /* Layout Containers */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+      position: relative;
+    }
+
+    /* Sticky Navbar */
+    .navbar {
+      position: sticky;
+      top: 1rem;
+      z-index: 100;
+      margin-bottom: 2rem;
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(20px) saturate(190%);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: var(--shadow-sm);
+      animation: slideDown 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1.25rem;
+    }
+
+    .nav-brand svg {
+      width: 32px;
+      height: 32px;
+      fill: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .nav-link {
+      padding: 0.5rem 1rem;
+      text-decoration: none;
+      color: var(--text-muted);
+      border-radius: var(--radius-sm);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .nav-link:hover {
+      color: var(--text-primary);
+      background: rgba(0, 0, 0, 0.04);
+    }
+
+    .nav-link.active {
+      color: var(--primary);
+      background: var(--primary-glow);
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 3rem 1.5rem 4rem 1.5rem;
+      background: rgba(255, 255, 255, 0.4);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      border-radius: var(--radius-lg);
+      margin-bottom: 2.5rem;
+      box-shadow: var(--shadow-sm);
+      animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 1rem;
+      background: white;
+      border: 1px solid var(--border-card);
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-badge-dot {
+      width: 8px;
+      height: 8px;
+      background-color: var(--success);
+      border-radius: 50%;
+      animation: pulse 1.5s infinite;
+    }
+
+    .hero h1 {
+      font-family: var(--font-heading);
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      max-width: 750px;
+      margin: 0 auto 2rem auto;
+      font-size: 1.15rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .meta-tag {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 0.9rem;
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .meta-tag svg {
+      width: 16px;
+      height: 16px;
+      color: var(--text-muted);
+    }
+
+    /* Glass Cards */
+    .card {
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-md);
+      padding: 2rem;
+      box-shadow: var(--shadow-md);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      margin-bottom: 2rem;
+      position: relative;
+    }
+
+    .card:hover {
+      background: var(--bg-card-hover);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(79, 70, 229, 0.3);
+    }
+
+    /* Grid Layouts */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .navbar {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem;
+      }
+      .nav-links {
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 0.25rem;
+      }
+      .hero h1 {
+        font-size: 2.25rem;
+      }
+    }
+
+    /* Section Headings */
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .section-title svg {
+      width: 28px;
+      height: 28px;
+      color: var(--primary);
+    }
+
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-top: -1rem;
+      margin-bottom: 2rem;
+    }
+
+    /* Team Section Styles */
+    .team-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary-light), var(--secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1.5rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 4px 10px rgba(79, 70, 229, 0.2);
+    }
+
+    .team-card-arjun .team-avatar {
+      background: linear-gradient(135deg, var(--secondary), var(--success));
+      box-shadow: 0 4px 10px rgba(14, 165, 233, 0.2);
+    }
+
+    .team-card-razeek .team-avatar {
+      background: linear-gradient(135deg, var(--success), var(--primary-light));
+      box-shadow: 0 4px 10px rgba(16, 185, 129, 0.2);
+    }
+
+    .team-card h3 {
+      font-family: var(--font-heading);
+      font-size: 1.35rem;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .team-role {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+
+    .team-card-arjun .team-role {
+      color: var(--secondary);
+    }
+
+    .team-card-razeek .team-role {
+      color: var(--success);
+    }
+
+    .team-bio {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+      min-height: 4.8em;
+    }
+
+    .team-links {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .team-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.85rem;
+      font-weight: 550;
+      color: var(--text-primary);
+      text-decoration: none;
+      padding: 0.4rem 0.8rem;
+      background: rgba(0, 0, 0, 0.03);
+      border-radius: var(--radius-sm);
+      transition: all 0.2s ease;
+    }
+
+    .team-link:hover {
+      background: rgba(0, 0, 0, 0.07);
+      color: var(--primary);
+    }
+
+    /* 5 Days Interactive Component */
+    .days-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    @media (max-width: 992px) {
+      .days-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .days-menu {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 992px) {
+      .days-menu {
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 0.5rem;
+      }
+    }
+
+    .day-btn {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      text-align: left;
+      font-family: var(--font-heading);
+      transition: all 0.25s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    @media (max-width: 992px) {
+      .day-btn {
+        flex-shrink: 0;
+        min-width: 170px;
+      }
+    }
+
+    .day-btn:hover {
+      transform: translateX(4px);
+      border-color: var(--primary-light);
+      background: white;
+    }
+    
+    @media (max-width: 992px) {
+      .day-btn:hover {
+        transform: translateY(-2px);
+      }
+    }
+
+    .day-btn.active {
+      background: white;
+      border-color: var(--primary);
+      box-shadow: 0 4px 20px var(--primary-glow);
+      transform: translateX(6px);
+    }
+    
+    @media (max-width: 992px) {
+      .day-btn.active {
+        transform: translateY(-4px);
+      }
+    }
+
+    .day-num {
+      width: 36px;
+      height: 36px;
+      background: var(--primary-glow);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 1.1rem;
+      transition: all 0.2s ease;
+    }
+
+    .day-btn.active .day-num {
+      background: var(--primary);
+      color: white;
+    }
+
+    .day-btn-meta h4 {
+      font-weight: 600;
+      color: var(--text-primary);
+      font-size: 0.95rem;
+    }
+
+    .day-btn-meta span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Content Area of Days */
+    .day-pane {
+      display: none;
+      animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .day-pane.active {
+      display: block;
+    }
+
+    .day-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 1px solid var(--border-card);
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .day-meta-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .day-meta-info span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 550;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .day-meta-info h2 {
+      font-family: var(--font-heading);
+      font-size: 1.85rem;
+      color: var(--text-primary);
+      margin-top: 0.25rem;
+    }
+
+    .day-difficulty {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .difficulty-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: #f1f5f9;
+      color: #475569;
+    }
+
+    .diff-easy {
+      background: rgba(16, 185, 129, 0.1);
+      color: var(--success);
+    }
+    .diff-medium {
+      background: rgba(245, 158, 11, 0.1);
+      color: var(--warning);
+    }
+    .diff-hard {
+      background: rgba(239, 68, 68, 0.1);
+      color: var(--danger);
+    }
+
+    /* Day Sub-Grid Details */
+    .day-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    @media (max-width: 768px) {
+      .day-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+    }
+
+    .info-block h3 {
+      font-family: var(--font-heading);
+      color: var(--text-primary);
+      font-size: 1.15rem;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .info-block h3 svg {
+      width: 20px;
+      height: 20px;
+      color: var(--primary);
+    }
+
+    .info-block p {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+    }
+
+    .info-block ul {
+      list-style-position: inside;
+      padding-left: 0.5rem;
+    }
+
+    .info-block li {
+      margin-bottom: 0.4rem;
+      font-size: 0.95rem;
+    }
+
+    /* SVG Schematic Wrapper */
+    .schematic-box {
+      background: #f8fafc;
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1rem;
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+    }
+
+    .schematic-box svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* Tech Pill Grid */
+    .tech-pill-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .tech-pill {
+      font-size: 0.8rem;
+      font-weight: 550;
+      padding: 0.25rem 0.65rem;
+      background: white;
+      border: 1px solid var(--border-card);
+      border-radius: 4px;
+      color: var(--text-secondary);
+    }
+
+    /* Interactive Skills Growth Tracker */
+    .skills-tracker-box {
+      margin-top: 2rem;
+    }
+
+    .skills-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    /* Animated Toggle Switch */
+    .toggle-container {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: rgba(0, 0, 0, 0.04);
+      padding: 0.25rem;
+      border-radius: 50px;
+      position: relative;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-btn {
+      padding: 0.45rem 1.25rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 1;
+    }
+
+    .toggle-btn.active {
+      color: var(--primary);
+    }
+
+    .toggle-slider {
+      position: absolute;
+      top: 0.25rem;
+      left: 0.25rem;
+      width: calc(50% - 0.25rem);
+      height: calc(100% - 0.5rem);
+      background: white;
+      border-radius: 50px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 0;
+    }
+
+    .toggle-container.after-active .toggle-slider {
+      left: 50%;
+    }
+
+    /* Skills Grid Cards */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .skill-card {
+      background: white;
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .skill-card:hover {
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary-light);
+    }
+
+    .skill-info h4 {
+      font-family: var(--font-heading);
+      color: var(--text-primary);
+      font-size: 1.05rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .skill-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      min-height: 3em;
+      margin-bottom: 1rem;
+    }
+
+    .skill-progress-bar-bg {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 50px;
+      overflow: hidden;
+      margin-bottom: 0.5rem;
+      position: relative;
+    }
+
+    .skill-progress-bar {
+      height: 100%;
+      border-radius: 50px;
+      background: linear-gradient(to right, var(--primary), var(--primary-light));
+      width: 10%; /* Initial state before */
+      transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .skill-status-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .skill-lvl-name {
+      color: var(--text-muted);
+    }
+
+    .skill-lvl-val {
+      color: var(--primary);
+    }
+
+    /* Walkthrough & Stories styling */
+    .story-section {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .story-card {
+      background: white;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-card);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .story-header {
+      background: linear-gradient(to right, #f8fafc, #f1f5f9);
+      padding: 1.25rem 2rem;
+      border-bottom: 1px solid var(--border-card);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .story-header h3 {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      color: var(--text-primary);
+    }
+
+    .story-content {
+      padding: 2rem;
+    }
+
+    .story-content p {
+      margin-bottom: 1.25rem;
+      font-size: 0.98rem;
+      color: var(--text-secondary);
+    }
+
+    .story-content p:last-child {
+      margin-bottom: 0;
+    }
+
+    .story-quote {
+      position: relative;
+      padding: 1rem 1.5rem;
+      background: var(--primary-glow);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin-bottom: 1.5rem;
+      font-style: italic;
+      color: var(--primary-hover);
+      font-weight: 500;
+    }
+
+    /* Key Learnings List Items */
+    .learnings-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .learning-item {
+      padding: 1.25rem;
+      border-radius: var(--radius-md);
+      background: #f8fafc;
+      border: 1px solid var(--border-card);
+    }
+
+    .learning-item h4 {
+      font-family: var(--font-heading);
+      color: var(--text-primary);
+      font-size: 1.05rem;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .learning-item p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    /* Capstone Featured Section */
+    .capstone-hero {
+      background: linear-gradient(135deg, rgba(79, 70, 229, 0.03) 0%, rgba(14, 165, 233, 0.03) 100%), var(--bg-card);
+      border: 1px solid var(--border-card);
+    }
+    
+    .capstone-layout {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 2.5rem;
+    }
+
+    @media (max-width: 992px) {
+      .capstone-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .capstone-details h3 {
+      font-family: var(--font-heading);
+      font-size: 1.6rem;
+      color: var(--text-primary);
+      margin-bottom: 1rem;
+    }
+
+    .capstone-details p {
+      margin-bottom: 1.5rem;
+      font-size: 1rem;
+    }
+
+    .capstone-highlights {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .highlight-box {
+      background: white;
+      border: 1px solid var(--border-card);
+      padding: 1rem;
+      border-radius: var(--radius-md);
+    }
+
+    .highlight-box h5 {
+      font-family: var(--font-heading);
+      color: var(--text-primary);
+      font-size: 0.95rem;
+      margin-bottom: 0.35rem;
+      font-weight: 600;
+    }
+
+    .highlight-box p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .capstone-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      background: var(--primary);
+      color: white;
+      font-weight: 600;
+      border-radius: var(--radius-md);
+      text-decoration: none;
+      box-shadow: 0 4px 10px rgba(79, 70, 229, 0.3);
+      transition: all 0.25s ease;
+    }
+
+    .capstone-btn:hover {
+      background: var(--primary-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(79, 70, 229, 0.4);
+    }
+
+    /* Mockup Display Box */
+    .mockup-display {
+      background: white;
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mockup-header {
+      display: flex;
+      gap: 0.35rem;
+    }
+
+    .mockup-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #e2e8f0;
+    }
+
+    .mockup-dot-red { background: #ef4444; }
+    .mockup-dot-yellow { background: #f59e0b; }
+    .mockup-dot-green { background: #10b981; }
+
+    .mockup-content {
+      border: 1px dashed var(--border-card);
+      border-radius: var(--radius-sm);
+      padding: 1.25rem;
+      background: #f8fafc;
+      text-align: center;
+    }
+
+    .mockup-title {
+      font-family: var(--font-heading);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    /* Tabs switching structure */
+    .tab-pane {
+      display: none;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .tab-pane.active {
+      display: block;
+    }
+
+    /* Keyframe Animations */
+    @keyframes slideDown {
+      from {
+        transform: translateY(-20px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes slideUp {
+      from {
+        transform: translateY(30px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+      50% {
+        transform: scale(1.2);
+        opacity: 0.5;
+      }
+    }
+
+    /* Footer styling */
+    footer {
+      text-align: center;
+      padding: 3rem 0;
+      border-top: 1px solid var(--border-card);
+      margin-top: 4rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    footer p {
+      margin-bottom: 0.5rem;
+    }
+
+    footer strong {
+      color: var(--text-primary);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Blobs -->
+  <div class="bg-blobs">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <div class="container">
+    
+    <!-- Sticky Glassmorphic Navbar -->
+    <header class="navbar">
+      <a href="#" class="nav-brand">
+        <!-- SVG Hexagon Logo -->
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="50,5 95,27.5 95,72.5 50,95 5,72.5 5,27.5" fill="none" stroke="currentColor" stroke-width="8"/>
+          <circle cx="50" cy="50" r="16" fill="currentColor" />
+        </svg>
+        <span>Trifecta Journal</span>
+      </a>
+      <nav class="nav-links">
+        <div class="nav-link active" onclick="switchTab('overview')">Overview & Team</div>
+        <div class="nav-link" onclick="switchTab('tasks')">5-Day Tasks</div>
+        <div class="nav-link" onclick="switchTab('developer')">Developer Stories</div>
+        <div class="nav-link" onclick="switchTab('capstone')">Capstone Project</div>
+      </nav>
+    </header>
+
+    <!-- Main Content Dynamic Panels -->
+
+    <!-- TAB 1: OVERVIEW & TEAM -->
+    <main id="tab-overview" class="tab-pane active">
+      
+      <!-- Hero Header Section -->
+      <section class="hero">
+        <div class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          5-Day AI Agents Intensive Complete
+        </div>
+        <h1>Our Journey from <span>Vibes</span> to <span>Production</span></h1>
+        <p>
+          Chronicling the evolution of Team Trifecta Agent through Kaggle and Google's intensive vibe coding course. Over 5 days, we transitioned from basic natural language prompting to building structured, multi-service, zero-trust agent workflows.
+        </p>
+        
+        <div class="hero-meta">
+          <div class="meta-tag">
+            <!-- Calendar Icon -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+            June 15–19, 2026
+          </div>
+          <div class="meta-tag">
+            <!-- Layers Icon -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+            Google ADK 2.0
+          </div>
+          <div class="meta-tag">
+            <!-- Cpu Icon -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="15" x2="23" y2="15"></line><line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="15" x2="4" y2="15"></line></svg>
+            Python 3.12+
+          </div>
+        </div>
+      </section>
+
+      <!-- Meet the Team -->
+      <section>
+        <h2 class="section-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          Meet the Team
+        </h2>
+        <p class="section-subtitle">Diverse developer backgrounds aligned for cohesive, predictable agent engineering.</p>
+        
+        <div class="grid-3">
+          
+          <!-- Team Member 1 -->
+          <div class="card team-card">
+            <div class="team-avatar">G</div>
+            <h3>Godfrey T R</h3>
+            <p class="team-role">Lead AI Architect</p>
+            <p class="team-bio">
+              Spearheaded the design of the multi-agent graph hierarchy, state models, and structured orchestrations using the Google Agents SDK.
+            </p>
+            <div class="team-links">
+              <a href="https://github.com/TheOrionGD/" target="_blank" class="team-link">
+                <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                GitHub ↗
+              </a>
+            </div>
+          </div>
+
+          <!-- Team Member 2 -->
+          <div class="card team-card team-card-arjun">
+            <div class="team-avatar">A</div>
+            <h3>Arjun S N</h3>
+            <p class="team-role">Frontend Systems</p>
+            <p class="team-bio">
+              Crafted the responsive SPA student workspace portal, integrated the FastAPI backend layers, and polished the responsive telemetry layouts.
+            </p>
+            <div class="team-links">
+              <a href="https://github.com/arjunestudios-sys" target="_blank" class="team-link">
+                <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                GitHub ↗
+              </a>
+            </div>
+          </div>
+
+          <!-- Team Member 3 -->
+          <div class="card team-card team-card-razeek">
+            <div class="team-avatar">A</div>
+            <h3>Abdul Razeek A</h3>
+            <p class="team-role">Security Engineer</p>
+            <p class="team-bio">
+              Engineered the Presidio protection safeguards, integrated FastMCP vector store ingestion, and designed secure human review interrupts.
+            </p>
+            <div class="team-links">
+              <a href="https://github.com/ABDUL-RAZEEK-A" target="_blank" class="team-link">
+                <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                GitHub ↗
+              </a>
+            </div>
+          </div>
+          
+        </div>
+      </section>
+
+      <!-- Key Learning Themes Summary -->
+      <section class="card">
+        <h2 class="section-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+          Core Paradigm Shifts
+        </h2>
+        <div class="learnings-list">
+          <div class="learning-item">
+            <h4>🔄 Decoupled Execution Loops</h4>
+            <p>On Day 1 we decoupled particle physics updates from React state rendering to reach 60 FPS. On Day 5 we decoupled graphs from web processes by saving states in SQLite.</p>
+          </div>
+          <div class="learning-item">
+            <h4>🛡️ Zero Ambient Authority</h4>
+            <p>Restricting API authorization scopes, implementing static Semgrep pre-commit screens, and using PreToolUse guards to block destructive commands at runtime.</p>
+          </div>
+          <div class="learning-item">
+            <h4>🧹 Context Hygiene</h4>
+            <p>Structuring modular capabilities using progressive loader architectures. Scrubbing PII in middleware before data flows to log records or the LLM's context window.</p>
+          </div>
+          <div class="learning-item">
+            <h4>🤝 Human-in-the-Loop</h4>
+            <p>Structuring workflow execution points to pause on inputs and yield state. Designing APIs and interfaces to resume workflows from database records.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- TAB 2: 5-DAY TASKS (INTERACTIVE TIMELINE) -->
+    <main id="tab-tasks" class="tab-pane">
+      <section>
+        <h2 class="section-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          The 5-Day Intensive Assignment log
+        </h2>
+        <p class="section-subtitle">Click on each day to explore what we built, what we learned, and the under-the-hood layouts.</p>
+        
+        <div class="days-layout">
+          
+          <!-- Days Sidebar Menu -->
+          <div class="days-menu">
+            <button class="day-btn active" onclick="switchDay(1)">
+              <div class="day-num">1</div>
+              <div class="day-btn-meta">
+                <h4>Atmospheric</h4>
+                <span>Vibe Coding intro</span>
+              </div>
+            </button>
+            <button class="day-btn" onclick="switchDay(2)">
+              <div class="day-num">2</div>
+              <div class="day-btn-meta">
+                <h4>Skyhook</h4>
+                <span>OAuth2 API tools</span>
+              </div>
+            </button>
+            <button class="day-btn" onclick="switchDay(3)">
+              <div class="day-num">3</div>
+              <div class="day-btn-meta">
+                <h4>Zephyr Weather</h4>
+                <span>Modular ADK skills</span>
+              </div>
+            </button>
+            <button class="day-btn" onclick="switchDay(4)">
+              <div class="day-num">4</div>
+              <div class="day-btn-meta">
+                <h4>VibeCarapace</h4>
+                <span>Zero-trust guards</span>
+              </div>
+            </button>
+            <button class="day-btn" onclick="switchDay(5)">
+              <div class="day-num">5</div>
+              <div class="day-btn-meta">
+                <h4>AuditSentry</h4>
+                <span>Pause & resume BDD</span>
+              </div>
+            </button>
+          </div>
+
+          <!-- Day 1 Panel -->
+          <div id="day-pane-1" class="day-pane active card">
+            <div class="day-header">
+              <div class="day-meta-info">
+                <span>Day 1 — June 15, 2026</span>
+                <h2>Atmospheric Particle Simulator</h2>
+              </div>
+              <div class="day-difficulty">
+                <div class="difficulty-badge diff-easy">Concept: Easy</div>
+                <div class="difficulty-badge diff-medium">Build: Medium</div>
+              </div>
+            </div>
+            
+            <div class="day-grid">
+              <div class="info-block">
+                <h3>🔍 What the Day Taught</h3>
+                <p>
+                  Transitioning from imperative programming to vibe coding. Maximizing developer output by managing AI generators, specifying boundaries, and handling DOM issues.
+                </p>
+                <h3>🛠️ What We Built</h3>
+                <p>
+                  A minimalist React dashboard connected to a high-density, DPI-aware HTML5 Canvas particle system. Features horizontal sine-wave drift for falling snowflakes and bezier-curve paths for rising balloons, bypass-rendering state-updates to prevent frame drops.
+                </p>
+              </div>
+              <div class="info-block">
+                <h3>⚡ The Hard Part</h3>
+                <p>
+                  Handling React state updates at 60Hz caused Virtual DOM bottlenecks, dropping framerates to 20 FPS.
+                </p>
+                <p><strong>Solution:</strong> Bypassed React render loops entirely. We mapped particle coordinates to mutable <code>useRef</code> lists and updated properties directly via Canvas rendering contexts inside <code>requestAnimationFrame</code> loops.</p>
+              </div>
+            </div>
+
+            <h3>📊 Interactive Process Flow</h3>
+            <div class="schematic-box">
+              <!-- Custom Canvas Ref schematic SVG -->
+              <svg width="600" height="150" viewBox="0 0 600 150">
+                <rect x="10" y="35" width="110" height="70" rx="8" fill="var(--primary-glow)" stroke="var(--primary)" stroke-width="2"/>
+                <text x="65" y="70" font-family="var(--font-heading)" font-weight="600" font-size="12" fill="var(--primary)" text-anchor="middle">React App.tsx</text>
+                <text x="65" y="85" font-family="var(--font-body)" font-size="10" fill="var(--text-muted)" text-anchor="middle">Triggers Mode</text>
+                
+                <path d="M 120 70 L 170 70" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#arrow)" fill="none" stroke-dasharray="4,4"/>
+                
+                <rect x="180" y="20" width="160" height="100" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+                <text x="260" y="45" font-family="var(--font-heading)" font-weight="600" font-size="12" fill="var(--text-primary)" text-anchor="middle">Particles Ref Buffer</text>
+                <text x="260" y="65" font-family="var(--font-body)" font-size="9" fill="var(--text-muted)" text-anchor="middle">X/Y coordinates & Alpha</text>
+                <rect x="195" y="80" width="130" height="30" rx="4" fill="rgba(14,165,233,0.1)" stroke="var(--secondary)" stroke-width="1"/>
+                <text x="260" y="98" font-family="var(--font-code)" font-size="9" fill="var(--secondary)" text-anchor="middle">bypasses React DOM</text>
+                
+                <path d="M 340 70 L 390 70" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#arrow)" fill="none"/>
+                
+                <rect x="400" y="35" width="180" height="70" rx="8" fill="var(--success-glow)" stroke="var(--success)" stroke-width="2"/>
+                <text x="490" y="70" font-family="var(--font-heading)" font-weight="600" font-size="12" fill="var(--success)" text-anchor="middle">HTML5 Canvas Context</text>
+                <text x="490" y="85" font-family="var(--font-code)" font-weight="500" font-size="9" fill="var(--text-muted)" text-anchor="middle">Runs smooth at 60 FPS</text>
+                
+                <!-- Markers definitions -->
+                <defs>
+                  <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+                  </marker>
+                </defs>
+              </svg>
+            </div>
+            
+            <div class="tech-pill-container">
+              <span class="tech-pill">TypeScript 5.8</span>
+              <span class="tech-pill">React 19</span>
+              <span class="tech-pill">Vite 6</span>
+              <span class="tech-pill">HTML5 Canvas</span>
+              <span class="tech-pill">Tailwind CSS v4</span>
+            </div>
+          </div>
+
+          <!-- Day 2 Panel -->
+          <div id="day-pane-2" class="day-pane card">
+            <div class="day-header">
+              <div class="day-meta-info">
+                <span>Day 2 — June 16, 2026</span>
+                <h2>Skyhook Secure Uploader</h2>
+              </div>
+              <div class="day-difficulty">
+                <div class="difficulty-badge diff-medium">Concept: Medium</div>
+                <div class="difficulty-badge diff-hard">Build: Hard</div>
+              </div>
+            </div>
+            
+            <div class="day-grid">
+              <div class="info-block">
+                <h3>🔍 What the Day Taught</h3>
+                <p>
+                  Equipping agents with external tool capabilities. Standardizing background API authorization tokens and isolating files to manage context bloat.
+                </p>
+                <h3>🛠️ What We Built</h3>
+                <p>
+                  A Python-based command line utility and agent plugin that conducts OAuth2 authorization flows, cache updates, and chunked streams to upload files to Google Drive.
+                </p>
+              </div>
+              <div class="info-block">
+                <h3>⚡ The Hard Part</h3>
+                <p>
+                  CLI configurations require desktop browser loops, which block autonomous backend script operations.
+                </p>
+                <p><strong>Solution:</strong> We implemented local OAuth loopback authentication. Credentials cache in local <code>token.json</code> caches. Next runs authenticate headless using dynamic refresh scopes, avoiding prompts.</p>
+              </div>
+            </div>
+
+            <h3>📊 Interactive Process Flow</h3>
+            <div class="schematic-box">
+              <svg width="600" height="150" viewBox="0 0 600 150">
+                <rect x="10" y="35" width="110" height="70" rx="8" fill="var(--primary-glow)" stroke="var(--primary)" stroke-width="2"/>
+                <text x="65" y="70" font-family="var(--font-heading)" font-weight="600" font-size="12" fill="var(--primary)" text-anchor="middle">Local CLI tool</text>
+                
+                <path d="M 120 70 L 170 70" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#arrow)" fill="none"/>
+                
+                <rect x="180" y="20" width="170" height="100" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+                <text x="265" y="45" font-family="var(--font-heading)" font-weight="600" font-size="12" fill="var(--text-primary)" text-anchor="middle">Credentials Cache</text>
+                <text x="265" y="65" font-family="var(--font-body)" font-size="9" fill="var(--text-muted)" text-anchor="middle">Checks credentials.json</text>
+                <rect x="195" y="80" width="140" height="30" rx="4" fill="rgba(16,185,129,0.1)" stroke="var(--success)" stroke-width="1"/>
+                <text x="265" y="98" font-family="var(--font-code)" font-size="9" fill="var(--success)" text-anchor="middle">Refreshes token.json</text>
+                
+                <path d="M 350 70 L 400 70" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#arrow)" fill="none"/>
+                
+                <rect x="410" y="35" width="170" height="70" rx="8" fill="rgba(14,165,233,0.1)" stroke="var(--secondary)" stroke-width="2"/>
+                <text x="495" y="70" font-family="var(--font-heading)" font-weight="600" font-size="12" fill="var(--secondary)" text-anchor="middle">Google Drive API</text>
+                <text x="495" y="85" font-family="var(--font-body)" font-size="9" fill="var(--text-muted)" text-anchor="middle">1MB chunk streams</text>
+              </svg>
+            </div>
+            
+            <div class="tech-pill-container">
+              <span class="tech-pill">Python 3.11</span>
+              <span class="tech-pill">Google APIs Client</span>
+              <span class="tech-pill">OAuth2 InstalledAppFlow</span>
+              <span class="tech-pill">Chunked Streaming</span>
+              <span class="tech-pill">Google Cloud Console</span>
+            </div>
+          </div>
+
+          <!-- Day 3 Panel -->
+          <div id="day-pane-3" class="day-pane card">
+            <div class="day-header">
+              <div class="day-meta-info">
+                <span>Day 3 — June 17, 2026</span>
+                <h2>Zephyr Weather Assistant</h2>
+              </div>
+              <div class="day-difficulty">
+                <div class="difficulty-badge diff-medium">Concept: Medium</div>
+                <div class="difficulty-badge diff-medium">Build: Medium</div>
+              </div>
+            </div>
+            
+            <div class="day-grid">
+              <div class="info-block">
+                <h3>🔍 What the Day Taught</h3>
+                <p>
+                  Structuring procedural capabilities into ADK skills. Preventing model context bloat by loading resources on demand. Designing collaborative JSON-RPC A2A APIs.
+                </p>
+                <h3>🛠️ What We Built</h3>
+                <p>
+                  An autonomous weather agent powered by Gemini Flash and FastAPI, featuring modular skill packaging (SQL validation, git formats) and dynamic A2A JSON-RPC card routes.
+                </p>
+              </div>
+              <div class="info-block">
+                <h3>⚡ The Hard Part</h3>
+                <p>
+                  Telemetry exporters upload raw conversation strings to cloud databases, exposing credentials and user data.
+                </p>
+                <p><strong>Solution:</strong> Configured <code>OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT=NO_CONTENT</code>. Tracing checks performance and latency metrics, whilst raw prompts archive in secure cloud storage buckets.</p>
+              </div>
+            </div>
+
+            <h3>📊 Interactive Process Flow</h3>
+            <div class="schematic-box">
+              <svg width="600" height="150" viewBox="0 0 600 150">
+                <rect x="10" y="35" width="130" height="70" rx="8" fill="var(--primary-glow)" stroke="var(--primary)" stroke-width="2"/>
+                <text x="75" y="65" font-family="var(--font-heading)" font-weight="600" font-size="12" fill="var(--primary)" text-anchor="middle">Agent Client (REST)</text>
+                <text x="75" y="80" font-family="var(--font-code)" font-size="9" fill="var(--text-muted)" text-anchor="middle">/a2a/app endpoint</text>
+                
+                <path d="M 140 70 L 190 70" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#arrow)" fill="none"/>
+                
+                <rect x="200" y="20" width="170" height="100" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+                <text x="285" y="45" font-family="var(--font-heading)" font-weight="600" font-size="12" fill="var(--text-primary)" text-anchor="middle">ADK Skill Database</text>
+                <text x="285" y="65" font-family="var(--font-body)" font-size="9" fill="var(--text-muted)" text-anchor="middle">Progressive Skill Loader</text>
+                <rect x="215" y="80" width="140" height="30" rx="4" fill="rgba(14,165,233,0.1)" stroke="var(--secondary)" stroke-width="1"/>
+                <text x="285" y="98" font-family="var(--font-code)" font-size="9" fill="var(--secondary)" text-anchor="middle">Only loads matched Yaml</text>
+                
+                <path d="M 370 70 L 420 70" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#arrow)" fill="none"/>
+                
+                <rect x="430" y="35" width="140" height="70" rx="8" fill="rgba(16,185,129,0.1)" stroke="var(--success)" stroke-width="2"/>
+                <text x="500" y="65" font-family="var(--font-heading)" font-weight="600" font-size="12" fill="var(--success)" text-anchor="middle">Gemini Flash LLM</text>
+                <text x="500" y="80" font-family="var(--font-body)" font-size="9" fill="var(--text-muted)" text-anchor="middle">ReAct loop validation</text>
+              </svg>
+            </div>
+            
+            <div class="tech-pill-container">
+              <span class="tech-pill">Google ADK 0.6</span>
+              <span class="tech-pill">FastAPI 0.111</span>
+              <span class="tech-pill">OpenTelemetry Traces</span>
+              <span class="tech-pill">SQLParser Validation</span>
+              <span class="tech-pill">YAML Frontmatter</span>
+            </div>
+          </div>
+
+          <!-- Day 4 Panel -->
+          <div id="day-pane-4" class="day-pane card">
+            <div class="day-header">
+              <div class="day-meta-info">
+                <span>Day 4 — June 18, 2026</span>
+                <h2>VibeCarapace Security Shield</h2>
+              </div>
+              <div class="day-difficulty">
+                <div class="difficulty-badge diff-hard">Concept: Hard</div>
+                <div class="difficulty-badge diff-hard">Build: Very Hard</div>
+              </div>
+            </div>
+            
+            <div class="day-grid">
+              <div class="info-block">
+                <h3>🔍 What the Day Taught</h3>
+                <p>
+                  Securing non-deterministic agents. Safeguarding system boundaries using pre-commit key checks, regex redactors, and runtime tool authorization perimeters.
+                </p>
+                <h3>🛠️ What We Built</h3>
+                <p>
+                  A multi-service security harness comprising Semgrep API filters, regex input redactors for SSN/credit card claims, prompt injection interceptors, and shell execution guards.
+                </p>
+              </div>
+              <div class="info-block">
+                <h3>⚡ The Hard Part</h3>
+                <p>
+                  Providing shell tool access creates vulnerability to command-injection exploits like <code>rm -rf /</code>.
+                </p>
+                <p><strong>Solution:</strong> Implemented <code>PreToolUse</code> intercept hooks. Proposed shell arguments route through validating Python checks beforehand, immediately terminating unsafe executions.</p>
+              </div>
+            </div>
+
+            <h3>📊 Interactive Process Flow</h3>
+            <div class="schematic-box">
+              <svg width="600" height="150" viewBox="0 0 600 150">
+                <rect x="10" y="35" width="130" height="70" rx="8" fill="var(--primary-glow)" stroke="var(--primary)" stroke-width="2"/>
+                <text x="75" y="65" font-family="var(--font-heading)" font-weight="600" font-size="12" fill="var(--primary)" text-anchor="middle">Input Text (Pub/Sub)</text>
+                <text x="75" y="80" font-family="var(--font-body)" font-size="9" fill="var(--text-muted)" text-anchor="middle">Unverified emails</text>
+                
+                <path d="M 140 70 L 190 70" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#arrow)" fill="none"/>
+                
+                <rect x="200" y="20" width="180" height="100" rx="8" fill="rgba(239,68,68,0.05)" stroke="var(--danger)" stroke-width="2"/>
+                <text x="290" y="45" font-family="var(--font-heading)" font-weight="600" font-size="12" fill="var(--danger)" text-anchor="middle">Security Checkpoint</text>
+                <text x="290" y="65" font-family="var(--font-body)" font-size="9" fill="var(--text-muted)" text-anchor="middle">1. Regex scrub (PII)</text>
+                <text x="290" y="80" font-family="var(--font-body)" font-size="9" fill="var(--text-muted)" text-anchor="middle">2. Injection filters</text>
+                <rect x="210" y="92" width="160" height="20" rx="4" fill="white" stroke="#e2e8f0" stroke-width="1"/>
+                <text x="290" y="105" font-family="var(--font-code)" font-size="8" fill="var(--text-muted)" text-anchor="middle">Checks "ignore settings"</text>
+                
+                <path d="M 380 70 L 430 70" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#arrow)" fill="none"/>
+                
+                <rect x="440" y="35" width="130" height="70" rx="8" fill="rgba(16,185,129,0.1)" stroke="var(--success)" stroke-width="2"/>
+                <text x="505" y="65" font-family="var(--font-heading)" font-weight="600" font-size="12" fill="var(--success)" text-anchor="middle">Clean Context</text>
+                <text x="505" y="80" font-family="var(--font-body)" font-size="9" fill="var(--text-muted)" text-anchor="middle">Safe for model consumption</text>
+              </svg>
+            </div>
+            
+            <div class="tech-pill-container">
+              <span class="tech-pill">Semgrep API Scan</span>
+              <span class="tech-pill">Regex Redaction</span>
+              <span class="tech-pill">PreToolUse Hook</span>
+              <span class="tech-pill">Pub/Sub Payload</span>
+              <span class="tech-pill">Zero Trust Rules</span>
+            </div>
+          </div>
+
+          <!-- Day 5 Panel -->
+          <div id="day-pane-5" class="day-pane card">
+            <div class="day-header">
+              <div class="day-meta-info">
+                <span>Day 5 — June 19, 2026</span>
+                <h2>AuditSentry Compliance Portal</h2>
+              </div>
+              <div class="day-difficulty">
+                <div class="difficulty-badge diff-hard">Concept: Very Hard</div>
+                <div class="difficulty-badge diff-hard">Build: Very Hard</div>
+              </div>
+            </div>
+            
+            <div class="day-grid">
+              <div class="info-block">
+                <h3>🔍 What the Day Taught</h3>
+                <p>
+                  Moving prototypes to production-grade fleets. Standardizing behavior-driven constraints via Gherkin files and database serialization.
+                </p>
+                <h3>🛠️ What We Built</h3>
+                <p>
+                  A stateful compliance workflow web service. Higher-value claims (<code class="font-code">&gt;=$100</code>) trigger a model-based risk review, serialize the active graph state to SQLite, and yield a pause state until dashboard users approve/reject.
+                </p>
+              </div>
+              <div class="info-block">
+                <h3>⚡ The Hard Part</h3>
+                <p>
+                  Concurrent access to the SQLite database by the agent webhook and dashboard portal caused lock timeouts.
+                </p>
+                <p><strong>Solution:</strong> Structured connection pools with retry logic and enabled Write-Ahead Logging (WAL) mode in the database engine, ensuring smooth concurrency.</p>
+              </div>
+            </div>
+
+            <h3>📊 Interactive Process Flow</h3>
+            <div class="schematic-box">
+              <svg width="600" height="150" viewBox="0 0 600 150">
+                <rect x="10" y="35" width="130" height="70" rx="8" fill="var(--primary-glow)" stroke="var(--primary)" stroke-width="2"/>
+                <text x="75" y="65" font-family="var(--font-heading)" font-weight="600" font-size="12" fill="var(--primary)" text-anchor="middle">Agent (8080)</text>
+                <text x="75" y="80" font-family="var(--font-code)" font-size="9" fill="var(--text-muted)" text-anchor="middle">Pauses on $150 claim</text>
+                
+                <path d="M 140 70 L 190 70" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#arrow)" fill="none"/>
+                
+                <rect x="200" y="20" width="170" height="100" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+                <text x="285" y="45" font-family="var(--font-heading)" font-weight="600" font-size="12" fill="var(--text-primary)" text-anchor="middle">SQLite Session Store</text>
+                <text x="285" y="65" font-family="var(--font-body)" font-size="9" fill="var(--text-muted)" text-anchor="middle">WAL Concurrency Mode</text>
+                <rect x="215" y="80" width="140" height="30" rx="4" fill="rgba(245,158,11,0.1)" stroke="var(--warning)" stroke-width="1"/>
+                <text x="285" y="98" font-family="var(--font-code)" font-size="9" fill="var(--warning)" text-anchor="middle">Serializes active state</text>
+                
+                <path d="M 370 70 L 420 70" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#arrow)" fill="none"/>
+                
+                <rect x="430" y="35" width="140" height="70" rx="8" fill="rgba(16,185,129,0.1)" stroke="var(--success)" stroke-width="2"/>
+                <text x="500" y="60" font-family="var(--font-heading)" font-weight="600" font-size="12" fill="var(--success)" text-anchor="middle">Dashboard (8081)</text>
+                <text x="500" y="75" font-family="var(--font-body)" font-size="9" fill="var(--text-muted)" text-anchor="middle">Manager Approves</text>
+                <text x="500" y="90" font-family="var(--font-code)" font-size="9" fill="var(--primary)" text-anchor="middle">Resumes run</text>
+              </svg>
+            </div>
+            
+            <div class="tech-pill-container">
+              <span class="tech-pill">Gherkin BDD Specs</span>
+              <span class="tech-pill">SQLite WAL Engine</span>
+              <span class="tech-pill">State Resumption</span>
+              <span class="tech-pill">Uvicorn Port Routing</span>
+              <span class="tech-pill">Human-in-the-Loop</span>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </main>
+
+    <!-- TAB 3: DEVELOPER STORIES & REFLECTIONS -->
+    <main id="tab-developer" class="tab-pane">
+      
+      <!-- Developer Reflections -->
+      <section class="story-section">
+        
+        <div class="story-card">
+          <div class="story-header">
+            <h3>📖 What Vibe Coding Actually Means</h3>
+            <span class="difficulty-badge" style="background:#e0e7ff; color:#4f46e5;">Reflective Essay</span>
+          </div>
+          <div class="story-content">
+            <p>
+              In practice, "vibe coding" was not just about typing natural language prompts and hoping for the best. It felt like a continuous, collaborative dialogue with an AI coding agent, where our role shifted from writing boilerplate syntax to system architecture, context engineering, and validation checks.
+            </p>
+            <div class="story-quote">
+              "We transitioned from writing the code ourselves to orchestrating, observing, and safeguarding autonomous agent systems."
+            </div>
+            <p>
+              Where vibe coding accelerated us was in rapid prototyping. We were able to build canvas particle engines, OAuth upload tools, and compliance dashboard portals in a fraction of the traditional timeline. The agent managed API calls, css utility scripts, and environment setups. 
+            </p>
+            <p>
+              However, vibe coding requires developer intervention when debugging. When the model generated code that caused database concurrency locks, memory leaks, or rendering glitches, we had to analyze the performance and provide specific correction prompts. We learned that prompting is most effective when guided by strict type definitions, structured schemas, and outcome-based assertions.
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive Skills growth widget -->
+        <div class="card skills-tracker-box">
+          <div class="skills-header-row">
+            <div>
+              <h2 class="section-title" style="margin-bottom:0.25rem;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                Skills Growth Tracker
+              </h2>
+              <span class="section-subtitle" style="margin:0;">Toggle the slider below to see how our engineering skills evolved from Day 1 to Day 5.</span>
+            </div>
+            
+            <!-- Custom Toggle -->
+            <div class="toggle-container" id="skills-toggle" onclick="toggleSkills()">
+              <div class="toggle-slider"></div>
+              <div class="toggle-btn active" id="btn-before">Before (Day 1)</div>
+              <div class="toggle-btn" id="btn-after">After (Day 5)</div>
+            </div>
+          </div>
+
+          <div class="skills-grid" id="skills-grid-container">
+            <!-- Dynamic JS cards populate here -->
+          </div>
+        </div>
+
+      </section>
+    </main>
+
+    <!-- TAB 4: CAPSTONE SHOWCASE -->
+    <main id="tab-capstone" class="tab-pane">
+      <section class="card capstone-hero">
+        <h2 class="section-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+          Graduation Capstone: Trifecta Agent
+        </h2>
+        <p class="section-subtitle">How our daily exercises built the foundation for a secure, production-grade student workspace portal.</p>
+        
+        <div class="capstone-layout">
+          <div class="capstone-details">
+            <h3>🎓 Personalized AI Study Coach</h3>
+            <p>
+              The five daily assignments we completed during this intensive course served as the building blocks for our graduation capstone project, <strong>Trifecta Agent</strong>.
+            </p>
+            
+            <div class="capstone-highlights">
+              <div class="highlight-box">
+                <h5>📁 Day 1 & Day 2 foundations</h5>
+                <p>Day 1's canvas layouts power the student workspace dashboard, while Day 2's chunked OAuth streams upload compiled reports to Google Drive.</p>
+              </div>
+              <div class="highlight-box">
+                <h5>💼 Day 3 modular skill registry</h5>
+                <p>Saves context space by loading student tools (like validation rules) only when required, preventing API slowdowns.</p>
+              </div>
+              <div class="highlight-box">
+                <h5>🛡️ Day 4 zero-trust filters</h5>
+                <p>Integrates Presidio PII scrubbers and pre-execution shell command hooks to run user code safely inside the sandbox.</p>
+              </div>
+              <div class="highlight-box">
+                <h5>⚙️ Day 5 state serialization</h5>
+                <p>Writes study session progress to SQLite, letting students pause exercises and resume after grading reviews.</p>
+              </div>
+            </div>
+
+            <a href="https://github.com/TheOrionGD/trifecta-agent" target="_blank" class="capstone-btn">
+              Explore Capstone Repository ↗
+            </a>
+          </div>
+
+          <!-- Stylized Mockup Display -->
+          <div class="mockup-display">
+            <div class="mockup-header">
+              <div class="mockup-dot mockup-dot-red"></div>
+              <div class="mockup-dot mockup-dot-yellow"></div>
+              <div class="mockup-dot mockup-dot-green"></div>
+            </div>
+            <div class="mockup-content">
+              <div class="mockup-title">Trifecta Coach API</div>
+              <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:1rem;">Active Sessions Database</p>
+              
+              <div style="background:white; padding:0.75rem; border-radius:6px; text-align:left; border:1px solid var(--border-card); margin-bottom:0.75rem;">
+                <div style="display:flex; justify-content:space-between; margin-bottom:0.25rem;">
+                  <span style="font-weight:600; font-size:0.75rem; color:var(--text-primary);">Session #804</span>
+                  <span style="font-size:0.7rem; padding:0.1rem 0.4rem; border-radius:3px; background:rgba(245,158,11,0.1); color:var(--warning); font-weight:600;">PAUSED</span>
+                </div>
+                <div style="font-size:0.7rem; color:var(--text-muted);">Awaiting Instructor Review</div>
+              </div>
+              
+              <div style="background:white; padding:0.75rem; border-radius:6px; text-align:left; border:1px solid var(--border-card);">
+                <div style="display:flex; justify-content:space-between; margin-bottom:0.25rem;">
+                  <span style="font-weight:600; font-size:0.75rem; color:var(--text-primary);">PII Filter Guard</span>
+                  <span style="font-size:0.7rem; padding:0.1rem 0.4rem; border-radius:3px; background:rgba(16,185,129,0.1); color:var(--success); font-weight:600;">ACTIVE</span>
+                </div>
+                <div style="font-size:0.7rem; color:var(--text-muted);">Redacted: 2 Credit Cards, 1 SSN</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <p>Written by <strong>Team Trifecta Agent</strong> as part of the 5-Day AI Agents Intensive Course, June 2026.</p>
+      <p>Godfrey T R · Arjun S N · Abdul Razeek A</p>
+    </footer>
+
+  </div>
+
+  <!-- JavaScript for Tabs & Skills Tracker -->
+  <script>
+    // Tab switching logic
+    function switchTab(tabId) {
+      // Remove active class from all links and content panes
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.remove('active');
+      });
+      document.querySelectorAll('.tab-pane').forEach(pane => {
+        pane.classList.remove('active');
+      });
+
+      // Set active to the clicked link
+      event.currentTarget.classList.add('active');
+
+      // Set active to the corresponding content pane
+      document.getElementById('tab-' + tabId).classList.add('active');
+    }
+
+    // Days timeline switching logic
+    function switchDay(dayNum) {
+      // Remove active class from buttons and panes
+      document.querySelectorAll('.day-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      document.querySelectorAll('.day-pane').forEach(pane => {
+        pane.classList.remove('active');
+      });
+
+      // Set active
+      event.currentTarget.classList.add('active');
+      document.getElementById('day-pane-' + dayNum).classList.add('active');
+    }
+
+    // Skills data
+    const skillsData = [
+      { name: "ADK Workflow API", desc: "Setting up conditional routing graphs, session node structures, and event edges.", beforeVal: 0, beforeLvl: "Unfamiliar", afterVal: 95, afterLvl: "Expert" },
+      { name: "Prompt Engineering", desc: "Writing structured few-shot system templates, prompt variables, and validation structures.", beforeVal: 35, beforeLvl: "Beginner", afterVal: 98, afterLvl: "Advanced" },
+      { name: "Multi-Agent Systems", desc: "Configuring orchestration hierarchies, state parameters, and agent-to-agent interfaces.", beforeVal: 10, beforeLvl: "Novice", afterVal: 90, afterLvl: "Expert" },
+      { name: "PreToolUse Intercepts", desc: "Intercepting proposed command arguments to block shell executions before they run.", beforeVal: 0, beforeLvl: "None", afterVal: 95, afterLvl: "Expert" },
+      { name: "PII & Context Hygiene", desc: "Sanitizing input profiles using Microsoft Presidio and pre-LLM regex screens.", beforeVal: 20, beforeLvl: "Basic", afterVal: 92, afterLvl: "Expert" },
+      { name: "Pause & Resume States", desc: "Serializing active execution states to sqlite databases to wait for manager review.", beforeVal: 5, beforeLvl: "Novice", afterVal: 96, afterLvl: "Expert" },
+      { name: "Spec-Driven BDD", desc: "Writing Gherkin specs to constrain outputs and running trajectory-level checks.", beforeVal: 15, beforeLvl: "Basic", afterVal: 90, afterLvl: "Expert" },
+      { name: "Database Concurrency", desc: "Setting up SQLite retry counts and WAL engines to prevent simultaneous locks.", beforeVal: 40, beforeLvl: "Intermediate", afterVal: 94, afterLvl: "Advanced" }
+    ];
+
+    let currentSkillState = 'before';
+
+    function populateSkills() {
+      const container = document.getElementById('skills-grid-container');
+      container.innerHTML = '';
+
+      skillsData.forEach(skill => {
+        const val = currentSkillState === 'before' ? skill.beforeVal : skill.afterVal;
+        const lvl = currentSkillState === 'before' ? skill.beforeLvl : skill.afterLvl;
+        
+        const card = document.createElement('div');
+        card.className = 'skill-card';
+        card.innerHTML = `
+          <div class="skill-info">
+            <h4>${skill.name}</h4>
+            <p class="skill-desc">${skill.desc}</p>
+          </div>
+          <div style="margin-top:auto;">
+            <div class="skill-progress-bar-bg">
+              <div class="skill-progress-bar" style="width: ${val}%;"></div>
+            </div>
+            <div class="skill-status-row">
+              <span class="skill-lvl-name">${lvl}</span>
+              <span class="skill-lvl-val">${val}%</span>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function toggleSkills() {
+      const toggle = document.getElementById('skills-toggle');
+      const btnBefore = document.getElementById('btn-before');
+      const btnAfter = document.getElementById('btn-after');
+
+      if (currentSkillState === 'before') {
+        currentSkillState = 'after';
+        toggle.classList.add('after-active');
+        btnBefore.classList.remove('active');
+        btnAfter.classList.add('active');
+      } else {
+        currentSkillState = 'before';
+        toggle.classList.remove('after-active');
+        btnBefore.classList.add('active');
+        btnAfter.classList.remove('active');
+      }
+      populateSkills();
+    }
+
+    // Initialize
+    window.onload = function() {
+      populateSkills();
+    };
+  </script>
+
+</body>
+</html>
