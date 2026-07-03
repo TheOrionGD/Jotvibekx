@@ -1,18 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Trifecta Agent — 5-Day AI Agents Intensive Journal</title>
-  
+
   <!-- Favicon Link -->
   <link rel="icon" type="image/png" href="favicon.png">
-  
+
   <!-- Modern Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
-  
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap"
+    rel="stylesheet">
+
   <!-- CSS Styles -->
   <style>
     :root {
@@ -22,31 +25,31 @@
       --bg-card-hover: rgba(255, 255, 255, 0.95);
       --border-card: rgba(226, 232, 240, 0.8);
       --border-accent: rgba(79, 70, 229, 0.2);
-      
+
       --text-primary: #0f172a;
       --text-secondary: #334155;
       --text-muted: #64748b;
-      
+
       --primary: #4f46e5;
       --primary-hover: #4338ca;
       --primary-light: #818cf8;
       --primary-glow: rgba(79, 70, 229, 0.15);
-      
+
       --secondary: #0ea5e9;
       --secondary-glow: rgba(14, 165, 233, 0.15);
-      
+
       --success: #10b981;
       --success-glow: rgba(16, 185, 129, 0.15);
       --warning: #f59e0b;
       --danger: #ef4444;
-      
+
       --radius-sm: 8px;
       --radius-md: 14px;
       --radius-lg: 24px;
       --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
       --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.04), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
       --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
-      
+
       --font-heading: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --font-body: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --font-code: 'Fira Code', monospace;
@@ -72,13 +75,16 @@
     ::-webkit-scrollbar {
       width: 10px;
     }
+
     ::-webkit-scrollbar-track {
       background: #f1f5f9;
     }
+
     ::-webkit-scrollbar-thumb {
       background: #cbd5e1;
       border-radius: 6px;
     }
+
     ::-webkit-scrollbar-thumb:hover {
       background: #94a3b8;
     }
@@ -94,14 +100,14 @@
       overflow: hidden;
       pointer-events: none;
     }
-    
+
     .blob {
       position: absolute;
       border-radius: 50%;
       filter: blur(80px);
       opacity: 0.3;
     }
-    
+
     .blob-1 {
       top: -5%;
       left: 5%;
@@ -109,7 +115,7 @@
       height: 200px;
       background: var(--primary-light);
     }
-    
+
     .blob-2 {
       top: 35%;
       right: -10%;
@@ -117,7 +123,7 @@
       height: 250px;
       background: var(--secondary);
     }
-    
+
     .blob-3 {
       bottom: 5%;
       left: -10%;
@@ -132,18 +138,21 @@
         filter: blur(120px);
         opacity: 0.4;
       }
+
       .blob-1 {
         top: -10%;
         left: 10%;
         width: 400px;
         height: 400px;
       }
+
       .blob-2 {
         top: 30%;
         right: -5%;
         width: 500px;
         height: 500px;
       }
+
       .blob-3 {
         bottom: 10%;
         left: -10%;
@@ -275,6 +284,7 @@
       margin-bottom: 2rem;
       box-shadow: var(--shadow-sm);
     }
+
     .disclaimer-icon {
       color: var(--primary);
       flex-shrink: 0;
@@ -282,10 +292,12 @@
       height: 24px;
       margin-top: 2px;
     }
+
     .disclaimer-icon svg {
       width: 100%;
       height: 100%;
     }
+
     .disclaimer-content h4 {
       font-family: var(--font-heading);
       color: var(--text-primary);
@@ -293,6 +305,7 @@
       font-weight: 650;
       margin-bottom: 0.25rem;
     }
+
     .disclaimer-content p {
       font-size: 0.88rem;
       color: var(--text-secondary);
@@ -444,7 +457,8 @@
     }
 
     /* Grid Layouts (Mobile First - Single Column default) */
-    .grid-3, .grid-2 {
+    .grid-3,
+    .grid-2 {
       display: grid;
       grid-template-columns: 1fr;
       gap: 1.25rem;
@@ -614,7 +628,8 @@
       flex-direction: row;
       overflow-x: auto;
       gap: 0.5rem;
-      padding: 8px 4px; /* Vertical padding prevents active state top-outline clipping */
+      padding: 8px 4px;
+      /* Vertical padding prevents active state top-outline clipping */
       margin-top: -8px;
       margin-bottom: -8px;
       -webkit-overflow-scrolling: touch;
@@ -713,7 +728,8 @@
     /* Content Area of Days */
     .day-pane {
       display: none;
-      min-width: 0; /* Prevents grid cell from stretching due to inner SVG dimensions */
+      min-width: 0;
+      /* Prevents grid cell from stretching due to inner SVG dimensions */
       animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
@@ -786,10 +802,12 @@
       background: rgba(16, 185, 129, 0.1);
       color: var(--success);
     }
+
     .diff-medium {
       background: rgba(245, 158, 11, 0.1);
       color: var(--warning);
     }
+
     .diff-hard {
       background: rgba(239, 68, 68, 0.1);
       color: var(--danger);
@@ -853,7 +871,7 @@
       align-items: center;
       justify-content: flex-start;
       margin-top: 1rem;
-      box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.02);
       overflow-x: auto;
       max-width: 100%;
       -webkit-overflow-scrolling: touch;
@@ -897,6 +915,7 @@
       padding-top: 1.5rem;
       border-top: 1px dashed var(--border-card);
     }
+
     .code-explorer-box h4 {
       font-family: var(--font-heading);
       color: var(--text-primary);
@@ -906,21 +925,25 @@
       align-items: center;
       gap: 0.5rem;
     }
+
     .code-explorer-box h4 svg {
       width: 20px;
       height: 20px;
       color: var(--primary);
     }
+
     .file-link-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 0.75rem;
     }
+
     @media (min-width: 640px) {
       .file-link-grid {
         grid-template-columns: 1fr 1fr;
       }
     }
+
     .file-link-item {
       display: flex;
       align-items: center;
@@ -934,6 +957,7 @@
       transition: all 0.2s ease;
       box-shadow: var(--shadow-sm);
     }
+
     .file-link-item:hover {
       border-color: var(--primary-light);
       background: var(--primary-glow);
@@ -941,18 +965,22 @@
       box-shadow: var(--shadow-md);
       color: var(--primary-hover);
     }
+
     .file-icon {
       font-size: 1.25rem;
       line-height: 1;
     }
+
     .file-details {
       display: flex;
       flex-direction: column;
     }
+
     .file-name {
       font-weight: 600;
       font-size: 0.88rem;
     }
+
     .file-desc {
       font-size: 0.75rem;
       color: var(--text-muted);
@@ -1087,7 +1115,8 @@
       height: 100%;
       border-radius: 50px;
       background: linear-gradient(to right, var(--primary), var(--primary-light));
-      width: 10%; /* Initial state before */
+      width: 10%;
+      /* Initial state before */
       transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
@@ -1228,7 +1257,7 @@
       background: linear-gradient(135deg, rgba(79, 70, 229, 0.03) 0%, rgba(14, 165, 233, 0.03) 100%), var(--bg-card);
       border: 1px solid var(--border-card);
     }
-    
+
     .capstone-layout {
       display: grid;
       grid-template-columns: 1fr;
@@ -1333,9 +1362,17 @@
       background: #e2e8f0;
     }
 
-    .mockup-dot-red { background: #ef4444; }
-    .mockup-dot-yellow { background: #f59e0b; }
-    .mockup-dot-green { background: #10b981; }
+    .mockup-dot-red {
+      background: #ef4444;
+    }
+
+    .mockup-dot-yellow {
+      background: #f59e0b;
+    }
+
+    .mockup-dot-green {
+      background: #10b981;
+    }
 
     .mockup-content {
       border: 1px dashed var(--border-card);
@@ -1369,6 +1406,7 @@
         transform: translateY(-20px);
         opacity: 0;
       }
+
       to {
         transform: translateY(0);
         opacity: 1;
@@ -1380,6 +1418,7 @@
         transform: translateY(30px);
         opacity: 0;
       }
+
       to {
         transform: translateY(0);
         opacity: 1;
@@ -1391,6 +1430,7 @@
         opacity: 0;
         transform: translateY(12px);
       }
+
       to {
         opacity: 1;
         transform: translateY(0);
@@ -1398,10 +1438,13 @@
     }
 
     @keyframes pulse {
-      0%, 100% {
+
+      0%,
+      100% {
         transform: scale(1);
         opacity: 1;
       }
+
       50% {
         transform: scale(1.2);
         opacity: 0.5;
@@ -1434,6 +1477,7 @@
     }
   </style>
 </head>
+
 <body>
 
   <!-- Background Blobs -->
@@ -1444,13 +1488,14 @@
   </div>
 
   <div class="container">
-    
+
     <!-- Sticky Glassmorphic Navbar -->
     <header class="navbar">
       <a href="#" class="nav-brand">
         <!-- SVG Hexagon Logo -->
         <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-          <polygon points="50,5 95,27.5 95,72.5 50,95 5,72.5 5,27.5" fill="none" stroke="currentColor" stroke-width="8"/>
+          <polygon points="50,5 95,27.5 95,72.5 50,95 5,72.5 5,27.5" fill="none" stroke="currentColor"
+            stroke-width="8" />
           <circle cx="50" cy="50" r="16" fill="currentColor" />
         </svg>
         <span>Trifecta Journal</span>
@@ -1474,7 +1519,10 @@
       </div>
       <div class="disclaimer-content">
         <h4>Course Showcase & Documentation</h4>
-        <p>This webpage is designed solely to help readers understand and review the daily assignments, technical challenges, and architecture tasks completed by <strong>Team Trifecta Agent</strong> during the 5-Day AI Agents Intensive. It serves as an interactive walkthrough of the team's achievements and codebase structures.</p>
+        <p>This webpage is designed solely to help readers understand and review the daily assignments, technical
+          challenges, and architecture tasks completed by <strong>Team Trifecta Agent</strong> during the 5-Day AI
+          Agents Intensive. It serves as an interactive walkthrough of the team's achievements and codebase structures.
+        </p>
       </div>
     </div>
 
@@ -1482,7 +1530,7 @@
 
     <!-- TAB 1: OVERVIEW & TEAM -->
     <main id="tab-overview" class="tab-pane active">
-      
+
       <!-- Hero Header Section -->
       <section class="hero">
         <div class="hero-badge">
@@ -1491,23 +1539,45 @@
         </div>
         <h1>Our Journey from <span>Vibes</span> to <span>Production</span></h1>
         <p>
-          Chronicling the evolution of Team Trifecta Agent through Kaggle and Google's intensive vibe coding course. Over 5 days, we transitioned from basic natural language prompting to building structured, multi-service, zero-trust agent workflows.
+          Chronicling the evolution of Team Trifecta Agent through Kaggle and Google's intensive vibe coding course.
+          Over 5 days, we transitioned from basic natural language prompting to building structured, multi-service,
+          zero-trust agent workflows.
         </p>
-        
+
         <div class="hero-meta">
           <div class="meta-tag">
             <!-- Calendar Icon -->
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
             June 15–19, 2026
           </div>
           <div class="meta-tag">
             <!-- Layers Icon -->
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 17 12 22 22 17"></polyline>
+              <polyline points="2 12 12 17 22 12"></polyline>
+            </svg>
             Google ADK 2.0
           </div>
           <div class="meta-tag">
             <!-- Cpu Icon -->
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="15" x2="23" y2="15"></line><line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="15" x2="4" y2="15"></line></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+              <rect x="9" y="9" width="6" height="6"></rect>
+              <line x1="9" y1="1" x2="9" y2="4"></line>
+              <line x1="15" y1="1" x2="15" y2="4"></line>
+              <line x1="9" y1="20" x2="9" y2="23"></line>
+              <line x1="15" y1="20" x2="15" y2="23"></line>
+              <line x1="20" y1="9" x2="23" y2="9"></line>
+              <line x1="20" y1="15" x2="23" y2="15"></line>
+              <line x1="1" y1="9" x2="4" y2="9"></line>
+              <line x1="1" y1="15" x2="4" y2="15"></line>
+            </svg>
             Python 3.12+
           </div>
         </div>
@@ -1516,24 +1586,34 @@
       <!-- Meet the Team -->
       <section>
         <h2 class="section-title">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
           Meet the Team
         </h2>
-        <p class="section-subtitle">Diverse developer backgrounds aligned for cohesive, predictable agent engineering.</p>
-        
+        <p class="section-subtitle">Diverse developer backgrounds aligned for cohesive, predictable agent engineering.
+        </p>
+
         <div class="grid-3">
-          
+
           <!-- Team Member 1 -->
           <div class="card team-card">
             <div class="team-avatar">G</div>
             <h3>Godfrey T R</h3>
             <p class="team-role">Lead AI Architect</p>
             <p class="team-bio">
-              Spearheaded the design of the multi-agent graph hierarchy, state models, and structured orchestrations using the Google Agents SDK.
+              Spearheaded the design of the multi-agent graph hierarchy, state models, and structured orchestrations
+              using the Google Agents SDK.
             </p>
             <div class="team-links">
               <a href="https://github.com/TheOrionGD/" target="_blank" class="team-link">
-                <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                </svg>
                 GitHub ↗
               </a>
             </div>
@@ -1545,11 +1625,15 @@
             <h3>Arjun S N</h3>
             <p class="team-role">Frontend Systems</p>
             <p class="team-bio">
-              Crafted the responsive SPA student workspace portal, integrated the FastAPI backend layers, and polished the responsive telemetry layouts.
+              Crafted the responsive SPA student workspace portal, integrated the FastAPI backend layers, and polished
+              the responsive telemetry layouts.
             </p>
             <div class="team-links">
               <a href="https://github.com/arjunestudios-sys" target="_blank" class="team-link">
-                <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                </svg>
                 GitHub ↗
               </a>
             </div>
@@ -1561,41 +1645,52 @@
             <h3>Abdul Razeek A</h3>
             <p class="team-role">Security Engineer</p>
             <p class="team-bio">
-              Engineered the Presidio protection safeguards, integrated FastMCP vector store ingestion, and designed secure human review interrupts.
+              Engineered the Presidio protection safeguards, integrated FastMCP vector store ingestion, and designed
+              secure human review interrupts.
             </p>
             <div class="team-links">
               <a href="https://github.com/ABDUL-RAZEEK-A" target="_blank" class="team-link">
-                <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                </svg>
                 GitHub ↗
               </a>
             </div>
           </div>
-          
+
         </div>
       </section>
 
       <!-- Key Learning Themes Summary -->
       <section class="card">
         <h2 class="section-title">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
           Core Paradigm Shifts
         </h2>
         <div class="learnings-list">
           <div class="learning-item">
             <h4>🔄 Decoupled Execution Loops</h4>
-            <p>On Day 1 we decoupled particle physics updates from React state rendering to reach 60 FPS. On Day 5 we decoupled graphs from web processes by saving states in SQLite.</p>
+            <p>On Day 1 we decoupled particle physics updates from React state rendering to reach 60 FPS. On Day 5 we
+              decoupled graphs from web processes by saving states in SQLite.</p>
           </div>
           <div class="learning-item">
             <h4>🛡️ Zero Ambient Authority</h4>
-            <p>Restricting API authorization scopes, implementing static Semgrep pre-commit screens, and using PreToolUse guards to block destructive commands at runtime.</p>
+            <p>Restricting API authorization scopes, implementing static Semgrep pre-commit screens, and using
+              PreToolUse guards to block destructive commands at runtime.</p>
           </div>
           <div class="learning-item">
             <h4>🧹 Context Hygiene</h4>
-            <p>Structuring modular capabilities using progressive loader architectures. Scrubbing PII in middleware before data flows to log records or the LLM's context window.</p>
+            <p>Structuring modular capabilities using progressive loader architectures. Scrubbing PII in middleware
+              before data flows to log records or the LLM's context window.</p>
           </div>
           <div class="learning-item">
             <h4>🤝 Human-in-the-Loop</h4>
-            <p>Structuring workflow execution points to pause on inputs and yield state. Designing APIs and interfaces to resume workflows from database records.</p>
+            <p>Structuring workflow execution points to pause on inputs and yield state. Designing APIs and interfaces
+              to resume workflows from database records.</p>
           </div>
         </div>
       </section>
@@ -1605,13 +1700,17 @@
     <main id="tab-tasks" class="tab-pane">
       <section>
         <h2 class="section-title">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
           The 5-Day Intensive Assignment log
         </h2>
-        <p class="section-subtitle">Click on each day to explore what we built, what we learned, and the under-the-hood layouts.</p>
-        
+        <p class="section-subtitle">Click on each day to explore what we built, what we learned, and the under-the-hood
+          layouts.</p>
+
         <div class="days-layout">
-          
+
           <!-- Days Sidebar Menu -->
           <div class="days-menu">
             <button class="day-btn active" onclick="switchDay(1)">
@@ -1663,16 +1762,19 @@
                 <div class="difficulty-badge diff-medium">Build: Medium</div>
               </div>
             </div>
-            
+
             <div class="day-grid">
               <div class="info-block">
                 <h3>🔍 What the Day Taught</h3>
                 <p>
-                  Transitioning from imperative programming to vibe coding. Maximizing developer output by managing AI generators, specifying boundaries, and handling DOM issues.
+                  Transitioning from imperative programming to vibe coding. Maximizing developer output by managing AI
+                  generators, specifying boundaries, and handling DOM issues.
                 </p>
                 <h3>🛠️ What We Built</h3>
                 <p>
-                  A minimalist React dashboard connected to a high-density, DPI-aware HTML5 Canvas particle system. Features horizontal sine-wave drift for falling snowflakes and bezier-curve paths for rising balloons, bypass-rendering state-updates to prevent frame drops.
+                  A minimalist React dashboard connected to a high-density, DPI-aware HTML5 Canvas particle system.
+                  Features horizontal sine-wave drift for falling snowflakes and bezier-curve paths for rising balloons,
+                  bypass-rendering state-updates to prevent frame drops.
                 </p>
               </div>
               <div class="info-block">
@@ -1680,7 +1782,9 @@
                 <p>
                   Handling React state updates at 60Hz caused Virtual DOM bottlenecks, dropping framerates to 20 FPS.
                 </p>
-                <p><strong>Solution:</strong> Bypassed React render loops entirely. We mapped particle coordinates to mutable <code>useRef</code> lists and updated properties directly via Canvas rendering contexts inside <code>requestAnimationFrame</code> loops.</p>
+                <p><strong>Solution:</strong> Bypassed React render loops entirely. We mapped particle coordinates to
+                  mutable <code>useRef</code> lists and updated properties directly via Canvas rendering contexts inside
+                  <code>requestAnimationFrame</code> loops.</p>
               </div>
             </div>
 
@@ -1688,33 +1792,46 @@
             <div class="schematic-box">
               <!-- Custom Canvas Ref schematic SVG -->
               <svg width="600" height="150" viewBox="0 0 600 150">
-                <rect x="10" y="35" width="110" height="70" rx="8" fill="var(--primary-glow)" stroke="var(--primary)" stroke-width="2"/>
-                <text x="65" y="70" font-family="var(--font-heading)" font-weight="600" font-size="12" fill="var(--primary)" text-anchor="middle">React App.tsx</text>
-                <text x="65" y="85" font-family="var(--font-body)" font-size="10" fill="var(--text-muted)" text-anchor="middle">Triggers Mode</text>
-                
-                <path d="M 120 70 L 170 70" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#arrow)" fill="none" stroke-dasharray="4,4"/>
-                
-                <rect x="180" y="20" width="160" height="100" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
-                <text x="260" y="45" font-family="var(--font-heading)" font-weight="600" font-size="12" fill="var(--text-primary)" text-anchor="middle">Particles Ref Buffer</text>
-                <text x="260" y="65" font-family="var(--font-body)" font-size="9" fill="var(--text-muted)" text-anchor="middle">X/Y coordinates & Alpha</text>
-                <rect x="195" y="80" width="130" height="30" rx="4" fill="rgba(14,165,233,0.1)" stroke="var(--secondary)" stroke-width="1"/>
-                <text x="260" y="98" font-family="var(--font-code)" font-size="9" fill="var(--secondary)" text-anchor="middle">bypasses React DOM</text>
-                
-                <path d="M 340 70 L 390 70" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#arrow)" fill="none"/>
-                
-                <rect x="400" y="35" width="180" height="70" rx="8" fill="var(--success-glow)" stroke="var(--success)" stroke-width="2"/>
-                <text x="490" y="70" font-family="var(--font-heading)" font-weight="600" font-size="12" fill="var(--success)" text-anchor="middle">HTML5 Canvas Context</text>
-                <text x="490" y="85" font-family="var(--font-code)" font-weight="500" font-size="9" fill="var(--text-muted)" text-anchor="middle">Runs smooth at 60 FPS</text>
-                
+                <rect x="10" y="35" width="110" height="70" rx="8" fill="var(--primary-glow)" stroke="var(--primary)"
+                  stroke-width="2" />
+                <text x="65" y="70" font-family="var(--font-heading)" font-weight="600" font-size="12"
+                  fill="var(--primary)" text-anchor="middle">React App.tsx</text>
+                <text x="65" y="85" font-family="var(--font-body)" font-size="10" fill="var(--text-muted)"
+                  text-anchor="middle">Triggers Mode</text>
+
+                <path d="M 120 70 L 170 70" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#arrow)"
+                  fill="none" stroke-dasharray="4,4" />
+
+                <rect x="180" y="20" width="160" height="100" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" />
+                <text x="260" y="45" font-family="var(--font-heading)" font-weight="600" font-size="12"
+                  fill="var(--text-primary)" text-anchor="middle">Particles Ref Buffer</text>
+                <text x="260" y="65" font-family="var(--font-body)" font-size="9" fill="var(--text-muted)"
+                  text-anchor="middle">X/Y coordinates & Alpha</text>
+                <rect x="195" y="80" width="130" height="30" rx="4" fill="rgba(14,165,233,0.1)"
+                  stroke="var(--secondary)" stroke-width="1" />
+                <text x="260" y="98" font-family="var(--font-code)" font-size="9" fill="var(--secondary)"
+                  text-anchor="middle">bypasses React DOM</text>
+
+                <path d="M 340 70 L 390 70" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#arrow)"
+                  fill="none" />
+
+                <rect x="400" y="35" width="180" height="70" rx="8" fill="var(--success-glow)" stroke="var(--success)"
+                  stroke-width="2" />
+                <text x="490" y="70" font-family="var(--font-heading)" font-weight="600" font-size="12"
+                  fill="var(--success)" text-anchor="middle">HTML5 Canvas Context</text>
+                <text x="490" y="85" font-family="var(--font-code)" font-weight="500" font-size="9"
+                  fill="var(--text-muted)" text-anchor="middle">Runs smooth at 60 FPS</text>
+
                 <!-- Markers definitions -->
                 <defs>
-                  <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+                  <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6"
+                    orient="auto-start-reverse">
+                    <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b" />
                   </marker>
                 </defs>
               </svg>
             </div>
-            
+
             <div class="tech-pill-container">
               <span class="tech-pill">TypeScript 5.8</span>
               <span class="tech-pill">React 19</span>
@@ -1726,25 +1843,30 @@
             <!-- Code Explorer -->
             <div class="code-explorer-box">
               <h4>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                </svg>
                 Key Code Files
               </h4>
               <div class="file-link-grid">
-                <a href="file:///g:/Kaggle/Kaggle/D1-Introduction%20to%20Agents%20%26%20Vibe%20Coding/Atmospheric/src/App.tsx" class="file-link-item">
+                <a href="file:///g:/Kaggle/Kaggle/D1-Introduction%20to%20Agents%20%26%20Vibe%20Coding/Atmospheric/src/App.tsx"
+                  class="file-link-item">
                   <div class="file-icon">⚛️</div>
                   <div class="file-details">
                     <span class="file-name">App.tsx</span>
                     <span class="file-desc">Vite & React simulation dashboard logic</span>
                   </div>
                 </a>
-                <a href="file:///g:/Kaggle/Kaggle/D1-Introduction%20to%20Agents%20%26%20Vibe%20Coding/Atmospheric/src/components/AtmosphereCanvas.tsx" class="file-link-item">
+                <a href="file:///g:/Kaggle/Kaggle/D1-Introduction%20to%20Agents%20%26%20Vibe%20Coding/Atmospheric/src/components/AtmosphereCanvas.tsx"
+                  class="file-link-item">
                   <div class="file-icon">🎨</div>
                   <div class="file-details">
                     <span class="file-name">AtmosphereCanvas.tsx</span>
                     <span class="file-desc">High-frequency canvas animation ref layout</span>
                   </div>
                 </a>
-                <a href="file:///g:/Kaggle/Kaggle/D1-Introduction%20to%20Agents%20%26%20Vibe%20Coding/Atmospheric/src/types.ts" class="file-link-item">
+                <a href="file:///g:/Kaggle/Kaggle/D1-Introduction%20to%20Agents%20%26%20Vibe%20Coding/Atmospheric/src/types.ts"
+                  class="file-link-item">
                   <div class="file-icon">📝</div>
                   <div class="file-details">
                     <span class="file-name">types.ts</span>
@@ -1767,16 +1889,18 @@
                 <div class="difficulty-badge diff-hard">Build: Hard</div>
               </div>
             </div>
-            
+
             <div class="day-grid">
               <div class="info-block">
                 <h3>🔍 What the Day Taught</h3>
                 <p>
-                  Equipping agents with external tool capabilities. Standardizing background API authorization tokens and isolating files to manage context bloat.
+                  Equipping agents with external tool capabilities. Standardizing background API authorization tokens
+                  and isolating files to manage context bloat.
                 </p>
                 <h3>🛠️ What We Built</h3>
                 <p>
-                  A Python-based command line utility and agent plugin that conducts OAuth2 authorization flows, cache updates, and chunked streams to upload files to Google Drive.
+                  A Python-based command line utility and agent plugin that conducts OAuth2 authorization flows, cache
+                  updates, and chunked streams to upload files to Google Drive.
                 </p>
               </div>
               <div class="info-block">
@@ -1784,32 +1908,45 @@
                 <p>
                   CLI configurations require desktop browser loops, which block autonomous backend script operations.
                 </p>
-                <p><strong>Solution:</strong> We implemented local OAuth loopback authentication. Credentials cache in local <code>token.json</code> caches. Next runs authenticate headless using dynamic refresh scopes, avoiding prompts.</p>
+                <p><strong>Solution:</strong> We implemented local OAuth loopback authentication. Credentials cache in
+                  local <code>token.json</code> caches. Next runs authenticate headless using dynamic refresh scopes,
+                  avoiding prompts.</p>
               </div>
             </div>
 
             <h3>📊 Interactive Process Flow</h3>
             <div class="schematic-box">
               <svg width="600" height="150" viewBox="0 0 600 150">
-                <rect x="10" y="35" width="110" height="70" rx="8" fill="var(--primary-glow)" stroke="var(--primary)" stroke-width="2"/>
-                <text x="65" y="70" font-family="var(--font-heading)" font-weight="600" font-size="12" fill="var(--primary)" text-anchor="middle">Local CLI tool</text>
-                
-                <path d="M 120 70 L 170 70" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#arrow)" fill="none"/>
-                
-                <rect x="180" y="20" width="170" height="100" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
-                <text x="265" y="45" font-family="var(--font-heading)" font-weight="600" font-size="12" fill="var(--text-primary)" text-anchor="middle">Credentials Cache</text>
-                <text x="265" y="65" font-family="var(--font-body)" font-size="9" fill="var(--text-muted)" text-anchor="middle">Checks credentials.json</text>
-                <rect x="195" y="80" width="140" height="30" rx="4" fill="rgba(16,185,129,0.1)" stroke="var(--success)" stroke-width="1"/>
-                <text x="265" y="98" font-family="var(--font-code)" font-size="9" fill="var(--success)" text-anchor="middle">Refreshes token.json</text>
-                
-                <path d="M 350 70 L 400 70" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#arrow)" fill="none"/>
-                
-                <rect x="410" y="35" width="170" height="70" rx="8" fill="rgba(14,165,233,0.1)" stroke="var(--secondary)" stroke-width="2"/>
-                <text x="495" y="70" font-family="var(--font-heading)" font-weight="600" font-size="12" fill="var(--secondary)" text-anchor="middle">Google Drive API</text>
-                <text x="495" y="85" font-family="var(--font-body)" font-size="9" fill="var(--text-muted)" text-anchor="middle">1MB chunk streams</text>
+                <rect x="10" y="35" width="110" height="70" rx="8" fill="var(--primary-glow)" stroke="var(--primary)"
+                  stroke-width="2" />
+                <text x="65" y="70" font-family="var(--font-heading)" font-weight="600" font-size="12"
+                  fill="var(--primary)" text-anchor="middle">Local CLI tool</text>
+
+                <path d="M 120 70 L 170 70" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#arrow)"
+                  fill="none" />
+
+                <rect x="180" y="20" width="170" height="100" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" />
+                <text x="265" y="45" font-family="var(--font-heading)" font-weight="600" font-size="12"
+                  fill="var(--text-primary)" text-anchor="middle">Credentials Cache</text>
+                <text x="265" y="65" font-family="var(--font-body)" font-size="9" fill="var(--text-muted)"
+                  text-anchor="middle">Checks credentials.json</text>
+                <rect x="195" y="80" width="140" height="30" rx="4" fill="rgba(16,185,129,0.1)" stroke="var(--success)"
+                  stroke-width="1" />
+                <text x="265" y="98" font-family="var(--font-code)" font-size="9" fill="var(--success)"
+                  text-anchor="middle">Refreshes token.json</text>
+
+                <path d="M 350 70 L 400 70" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#arrow)"
+                  fill="none" />
+
+                <rect x="410" y="35" width="170" height="70" rx="8" fill="rgba(14,165,233,0.1)"
+                  stroke="var(--secondary)" stroke-width="2" />
+                <text x="495" y="70" font-family="var(--font-heading)" font-weight="600" font-size="12"
+                  fill="var(--secondary)" text-anchor="middle">Google Drive API</text>
+                <text x="495" y="85" font-family="var(--font-body)" font-size="9" fill="var(--text-muted)"
+                  text-anchor="middle">1MB chunk streams</text>
               </svg>
             </div>
-            
+
             <div class="tech-pill-container">
               <span class="tech-pill">Python 3.11</span>
               <span class="tech-pill">Google APIs Client</span>
@@ -1821,11 +1958,14 @@
             <!-- Code Explorer -->
             <div class="code-explorer-box">
               <h4>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                </svg>
                 Key Code Files
               </h4>
               <div class="file-link-grid">
-                <a href="file:///g:/Kaggle/Kaggle/D2-Agent%20Tools%20%26%20Interoperability/Skyhook/upload_to_drive.py" class="file-link-item">
+                <a href="file:///g:/Kaggle/Kaggle/D2-Agent%20Tools%20%26%20Interoperability/Skyhook/upload_to_drive.py"
+                  class="file-link-item">
                   <div class="file-icon">🐍</div>
                   <div class="file-details">
                     <span class="file-name">upload_to_drive.py</span>
@@ -1848,50 +1988,67 @@
                 <div class="difficulty-badge diff-medium">Build: Medium</div>
               </div>
             </div>
-            
+
             <div class="day-grid">
               <div class="info-block">
                 <h3>🔍 What the Day Taught</h3>
                 <p>
-                  Structuring procedural capabilities into ADK skills. Preventing model context bloat by loading resources on demand. Designing collaborative JSON-RPC A2A APIs.
+                  Structuring procedural capabilities into ADK skills. Preventing model context bloat by loading
+                  resources on demand. Designing collaborative JSON-RPC A2A APIs.
                 </p>
                 <h3>🛠️ What We Built</h3>
                 <p>
-                  An autonomous weather agent powered by Gemini Flash and FastAPI, featuring modular skill packaging (SQL validation, git formats) and dynamic A2A JSON-RPC card routes.
+                  An autonomous weather agent powered by Gemini Flash and FastAPI, featuring modular skill packaging
+                  (SQL validation, git formats) and dynamic A2A JSON-RPC card routes.
                 </p>
               </div>
               <div class="info-block">
                 <h3>⚡ The Hard Part</h3>
                 <p>
-                  Telemetry exporters upload raw conversation strings to cloud databases, exposing credentials and user data.
+                  Telemetry exporters upload raw conversation strings to cloud databases, exposing credentials and user
+                  data.
                 </p>
-                <p><strong>Solution:</strong> Configured <code>OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT=NO_CONTENT</code>. Tracing checks performance and latency metrics, whilst raw prompts archive in secure cloud storage buckets.</p>
+                <p><strong>Solution:</strong> Configured
+                  <code>OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT=NO_CONTENT</code>. Tracing checks performance
+                  and latency metrics, whilst raw prompts archive in secure cloud storage buckets.</p>
               </div>
             </div>
 
             <h3>📊 Interactive Process Flow</h3>
             <div class="schematic-box">
               <svg width="600" height="150" viewBox="0 0 600 150">
-                <rect x="10" y="35" width="130" height="70" rx="8" fill="var(--primary-glow)" stroke="var(--primary)" stroke-width="2"/>
-                <text x="75" y="65" font-family="var(--font-heading)" font-weight="600" font-size="12" fill="var(--primary)" text-anchor="middle">Agent Client (REST)</text>
-                <text x="75" y="80" font-family="var(--font-code)" font-size="9" fill="var(--text-muted)" text-anchor="middle">/a2a/app endpoint</text>
-                
-                <path d="M 140 70 L 190 70" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#arrow)" fill="none"/>
-                
-                <rect x="200" y="20" width="170" height="100" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
-                <text x="285" y="45" font-family="var(--font-heading)" font-weight="600" font-size="12" fill="var(--text-primary)" text-anchor="middle">ADK Skill Database</text>
-                <text x="285" y="65" font-family="var(--font-body)" font-size="9" fill="var(--text-muted)" text-anchor="middle">Progressive Skill Loader</text>
-                <rect x="215" y="80" width="140" height="30" rx="4" fill="rgba(14,165,233,0.1)" stroke="var(--secondary)" stroke-width="1"/>
-                <text x="285" y="98" font-family="var(--font-code)" font-size="9" fill="var(--secondary)" text-anchor="middle">Only loads matched Yaml</text>
-                
-                <path d="M 370 70 L 420 70" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#arrow)" fill="none"/>
-                
-                <rect x="430" y="35" width="140" height="70" rx="8" fill="rgba(16,185,129,0.1)" stroke="var(--success)" stroke-width="2"/>
-                <text x="500" y="65" font-family="var(--font-heading)" font-weight="600" font-size="12" fill="var(--success)" text-anchor="middle">Gemini Flash LLM</text>
-                <text x="500" y="80" font-family="var(--font-body)" font-size="9" fill="var(--text-muted)" text-anchor="middle">ReAct loop validation</text>
+                <rect x="10" y="35" width="130" height="70" rx="8" fill="var(--primary-glow)" stroke="var(--primary)"
+                  stroke-width="2" />
+                <text x="75" y="65" font-family="var(--font-heading)" font-weight="600" font-size="12"
+                  fill="var(--primary)" text-anchor="middle">Agent Client (REST)</text>
+                <text x="75" y="80" font-family="var(--font-code)" font-size="9" fill="var(--text-muted)"
+                  text-anchor="middle">/a2a/app endpoint</text>
+
+                <path d="M 140 70 L 190 70" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#arrow)"
+                  fill="none" />
+
+                <rect x="200" y="20" width="170" height="100" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" />
+                <text x="285" y="45" font-family="var(--font-heading)" font-weight="600" font-size="12"
+                  fill="var(--text-primary)" text-anchor="middle">ADK Skill Database</text>
+                <text x="285" y="65" font-family="var(--font-body)" font-size="9" fill="var(--text-muted)"
+                  text-anchor="middle">Progressive Skill Loader</text>
+                <rect x="215" y="80" width="140" height="30" rx="4" fill="rgba(14,165,233,0.1)"
+                  stroke="var(--secondary)" stroke-width="1" />
+                <text x="285" y="98" font-family="var(--font-code)" font-size="9" fill="var(--secondary)"
+                  text-anchor="middle">Only loads matched Yaml</text>
+
+                <path d="M 370 70 L 420 70" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#arrow)"
+                  fill="none" />
+
+                <rect x="430" y="35" width="140" height="70" rx="8" fill="rgba(16,185,129,0.1)" stroke="var(--success)"
+                  stroke-width="2" />
+                <text x="500" y="65" font-family="var(--font-heading)" font-weight="600" font-size="12"
+                  fill="var(--success)" text-anchor="middle">Gemini Flash LLM</text>
+                <text x="500" y="80" font-family="var(--font-body)" font-size="9" fill="var(--text-muted)"
+                  text-anchor="middle">ReAct loop validation</text>
               </svg>
             </div>
-            
+
             <div class="tech-pill-container">
               <span class="tech-pill">Google ADK 0.6</span>
               <span class="tech-pill">FastAPI 0.111</span>
@@ -1903,32 +2060,38 @@
             <!-- Code Explorer -->
             <div class="code-explorer-box">
               <h4>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                </svg>
                 Key Code Files
               </h4>
               <div class="file-link-grid">
-                <a href="file:///g:/Kaggle/Kaggle/D3-Agent%20Skills/Zephyr%20Weather%20Assistant/agent.py" class="file-link-item">
+                <a href="file:///g:/Kaggle/Kaggle/D3-Agent%20Skills/Zephyr%20Weather%20Assistant/agent.py"
+                  class="file-link-item">
                   <div class="file-icon">🤖</div>
                   <div class="file-details">
                     <span class="file-name">agent.py</span>
                     <span class="file-desc">FastAPI Weather Assistant ReAct routing agent</span>
                   </div>
                 </a>
-                <a href="file:///g:/Kaggle/Kaggle/D3-Agent%20Skills/Zephyr%20Weather%20Assistant/telemetry.py" class="file-link-item">
+                <a href="file:///g:/Kaggle/Kaggle/D3-Agent%20Skills/Zephyr%20Weather%20Assistant/telemetry.py"
+                  class="file-link-item">
                   <div class="file-icon">📊</div>
                   <div class="file-details">
                     <span class="file-name">telemetry.py</span>
                     <span class="file-desc">OTel trace capture filter endpoints configuration</span>
                   </div>
                 </a>
-                <a href="file:///g:/Kaggle/Kaggle/D3-Agent%20Skills/.agents/skills/git-commit-formatter/SKILL.md" class="file-link-item">
+                <a href="file:///g:/Kaggle/Kaggle/D3-Agent%20Skills/.agents/skills/git-commit-formatter/SKILL.md"
+                  class="file-link-item">
                   <div class="file-icon">🛠️</div>
                   <div class="file-details">
                     <span class="file-name">git-commit-formatter</span>
                     <span class="file-desc">YAML frontmatter skill declaration and prompt</span>
                   </div>
                 </a>
-                <a href="file:///g:/Kaggle/Kaggle/D3-Agent%20Skills/.agents/skills/sql-schema-validator/SKILL.md" class="file-link-item">
+                <a href="file:///g:/Kaggle/Kaggle/D3-Agent%20Skills/.agents/skills/sql-schema-validator/SKILL.md"
+                  class="file-link-item">
                   <div class="file-icon">💾</div>
                   <div class="file-details">
                     <span class="file-name">sql-schema-validator</span>
@@ -1951,51 +2114,69 @@
                 <div class="difficulty-badge diff-hard">Build: Very Hard</div>
               </div>
             </div>
-            
+
             <div class="day-grid">
               <div class="info-block">
                 <h3>🔍 What the Day Taught</h3>
                 <p>
-                  Securing non-deterministic agents. Safeguarding system boundaries using pre-commit key checks, regex redactors, and runtime tool authorization perimeters.
+                  Securing non-deterministic agents. Safeguarding system boundaries using pre-commit key checks, regex
+                  redactors, and runtime tool authorization perimeters.
                 </p>
                 <h3>🛠️ What We Built</h3>
                 <p>
-                  A multi-service security harness comprising Semgrep API filters, regex input redactors for SSN/credit card claims, prompt injection interceptors, and shell execution guards.
+                  A multi-service security harness comprising Semgrep API filters, regex input redactors for SSN/credit
+                  card claims, prompt injection interceptors, and shell execution guards.
                 </p>
               </div>
               <div class="info-block">
                 <h3>⚡ The Hard Part</h3>
                 <p>
-                  Providing shell tool access creates vulnerability to command-injection exploits like <code>rm -rf /</code>.
+                  Providing shell tool access creates vulnerability to command-injection exploits like
+                  <code>rm -rf /</code>.
                 </p>
-                <p><strong>Solution:</strong> Implemented <code>PreToolUse</code> intercept hooks. Proposed shell arguments route through validating Python checks beforehand, immediately terminating unsafe executions.</p>
+                <p><strong>Solution:</strong> Implemented <code>PreToolUse</code> intercept hooks. Proposed shell
+                  arguments route through validating Python checks beforehand, immediately terminating unsafe
+                  executions.</p>
               </div>
             </div>
 
             <h3>📊 Interactive Process Flow</h3>
             <div class="schematic-box">
               <svg width="600" height="150" viewBox="0 0 600 150">
-                <rect x="10" y="35" width="130" height="70" rx="8" fill="var(--primary-glow)" stroke="var(--primary)" stroke-width="2"/>
-                <text x="75" y="65" font-family="var(--font-heading)" font-weight="600" font-size="12" fill="var(--primary)" text-anchor="middle">Input Text (Pub/Sub)</text>
-                <text x="75" y="80" font-family="var(--font-body)" font-size="9" fill="var(--text-muted)" text-anchor="middle">Unverified emails</text>
-                
-                <path d="M 140 70 L 190 70" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#arrow)" fill="none"/>
-                
-                <rect x="200" y="20" width="180" height="100" rx="8" fill="rgba(239,68,68,0.05)" stroke="var(--danger)" stroke-width="2"/>
-                <text x="290" y="45" font-family="var(--font-heading)" font-weight="600" font-size="12" fill="var(--danger)" text-anchor="middle">Security Checkpoint</text>
-                <text x="290" y="65" font-family="var(--font-body)" font-size="9" fill="var(--text-muted)" text-anchor="middle">1. Regex scrub (PII)</text>
-                <text x="290" y="80" font-family="var(--font-body)" font-size="9" fill="var(--text-muted)" text-anchor="middle">2. Injection filters</text>
-                <rect x="210" y="92" width="160" height="20" rx="4" fill="white" stroke="#e2e8f0" stroke-width="1"/>
-                <text x="290" y="105" font-family="var(--font-code)" font-size="8" fill="var(--text-muted)" text-anchor="middle">Checks "ignore settings"</text>
-                
-                <path d="M 380 70 L 430 70" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#arrow)" fill="none"/>
-                
-                <rect x="440" y="35" width="130" height="70" rx="8" fill="rgba(16,185,129,0.1)" stroke="var(--success)" stroke-width="2"/>
-                <text x="505" y="65" font-family="var(--font-heading)" font-weight="600" font-size="12" fill="var(--success)" text-anchor="middle">Clean Context</text>
-                <text x="505" y="80" font-family="var(--font-body)" font-size="9" fill="var(--text-muted)" text-anchor="middle">Safe for model consumption</text>
+                <rect x="10" y="35" width="130" height="70" rx="8" fill="var(--primary-glow)" stroke="var(--primary)"
+                  stroke-width="2" />
+                <text x="75" y="65" font-family="var(--font-heading)" font-weight="600" font-size="12"
+                  fill="var(--primary)" text-anchor="middle">Input Text (Pub/Sub)</text>
+                <text x="75" y="80" font-family="var(--font-body)" font-size="9" fill="var(--text-muted)"
+                  text-anchor="middle">Unverified emails</text>
+
+                <path d="M 140 70 L 190 70" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#arrow)"
+                  fill="none" />
+
+                <rect x="200" y="20" width="180" height="100" rx="8" fill="rgba(239,68,68,0.05)" stroke="var(--danger)"
+                  stroke-width="2" />
+                <text x="290" y="45" font-family="var(--font-heading)" font-weight="600" font-size="12"
+                  fill="var(--danger)" text-anchor="middle">Security Checkpoint</text>
+                <text x="290" y="65" font-family="var(--font-body)" font-size="9" fill="var(--text-muted)"
+                  text-anchor="middle">1. Regex scrub (PII)</text>
+                <text x="290" y="80" font-family="var(--font-body)" font-size="9" fill="var(--text-muted)"
+                  text-anchor="middle">2. Injection filters</text>
+                <rect x="210" y="92" width="160" height="20" rx="4" fill="white" stroke="#e2e8f0" stroke-width="1" />
+                <text x="290" y="105" font-family="var(--font-code)" font-size="8" fill="var(--text-muted)"
+                  text-anchor="middle">Checks "ignore settings"</text>
+
+                <path d="M 380 70 L 430 70" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#arrow)"
+                  fill="none" />
+
+                <rect x="440" y="35" width="130" height="70" rx="8" fill="rgba(16,185,129,0.1)" stroke="var(--success)"
+                  stroke-width="2" />
+                <text x="505" y="65" font-family="var(--font-heading)" font-weight="600" font-size="12"
+                  fill="var(--success)" text-anchor="middle">Clean Context</text>
+                <text x="505" y="80" font-family="var(--font-body)" font-size="9" fill="var(--text-muted)"
+                  text-anchor="middle">Safe for model consumption</text>
               </svg>
             </div>
-            
+
             <div class="tech-pill-container">
               <span class="tech-pill">Semgrep API Scan</span>
               <span class="tech-pill">Regex Redaction</span>
@@ -2007,32 +2188,38 @@
             <!-- Code Explorer -->
             <div class="code-explorer-box">
               <h4>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                </svg>
                 Key Code Files
               </h4>
               <div class="file-link-grid">
-                <a href="file:///g:/Kaggle/Kaggle/D4-Vibe%20Coding%20Agent%20Security%20and%20Evaluation/shopping-assistant/app/security.py" class="file-link-item">
+                <a href="file:///g:/Kaggle/Kaggle/D4-Vibe%20Coding%20Agent%20Security%20and%20Evaluation/shopping-assistant/app/security.py"
+                  class="file-link-item">
                   <div class="file-icon">🛡️</div>
                   <div class="file-details">
                     <span class="file-name">security.py</span>
                     <span class="file-desc">PIN/SSN regex scrubbing and heuristic filters</span>
                   </div>
                 </a>
-                <a href="file:///g:/Kaggle/Kaggle/D4-Vibe%20Coding%20Agent%20Security%20and%20Evaluation/shopping-assistant/.agents/scripts/validate_tool_call.py" class="file-link-item">
+                <a href="file:///g:/Kaggle/Kaggle/D4-Vibe%20Coding%20Agent%20Security%20and%20Evaluation/shopping-assistant/.agents/scripts/validate_tool_call.py"
+                  class="file-link-item">
                   <div class="file-icon">⚙️</div>
                   <div class="file-details">
                     <span class="file-name">validate_tool_call.py</span>
                     <span class="file-desc">PreToolUse shell intercept arguments verification</span>
                   </div>
                 </a>
-                <a href="file:///g:/Kaggle/Kaggle/D4-Vibe%20Coding%20Agent%20Security%20and%20Evaluation/shopping-assistant/.agents/config/hooks.json" class="file-link-item">
+                <a href="file:///g:/Kaggle/Kaggle/D4-Vibe%20Coding%20Agent%20Security%20and%20Evaluation/shopping-assistant/.agents/config/hooks.json"
+                  class="file-link-item">
                   <div class="file-icon">🔗</div>
                   <div class="file-details">
                     <span class="file-name">hooks.json</span>
                     <span class="file-desc">Binding validation scripts to runner tools</span>
                   </div>
                 </a>
-                <a href="file:///g:/Kaggle/Kaggle/D4-Vibe%20Coding%20Agent%20Security%20and%20Evaluation/shopping-assistant/.semgrep/rules.yaml" class="file-link-item">
+                <a href="file:///g:/Kaggle/Kaggle/D4-Vibe%20Coding%20Agent%20Security%20and%20Evaluation/shopping-assistant/.semgrep/rules.yaml"
+                  class="file-link-item">
                   <div class="file-icon">⚠️</div>
                   <div class="file-details">
                     <span class="file-name">rules.yaml</span>
@@ -2055,51 +2242,69 @@
                 <div class="difficulty-badge diff-hard">Build: Very Hard</div>
               </div>
             </div>
-            
+
             <div class="day-grid">
               <div class="info-block">
                 <h3>🔍 What the Day Taught</h3>
                 <p>
-                  Moving prototypes to production-grade fleets. Standardizing behavior-driven constraints via Gherkin files and database serialization.
+                  Moving prototypes to production-grade fleets. Standardizing behavior-driven constraints via Gherkin
+                  files and database serialization.
                 </p>
                 <h3>🛠️ What We Built</h3>
                 <p>
-                  A stateful compliance workflow web service. Higher-value claims (<code class="font-code">&gt;=$100</code>) trigger a model-based risk review, serialize the active graph state to SQLite, and yield a pause state until dashboard users approve/reject.
+                  A stateful compliance workflow web service. Higher-value claims (<code
+                    class="font-code">&gt;=$100</code>) trigger a model-based risk review, serialize the active graph
+                  state to SQLite, and yield a pause state until dashboard users approve/reject.
                 </p>
               </div>
               <div class="info-block">
                 <h3>⚡ The Hard Part</h3>
                 <p>
-                  Concurrent access to the SQLite database by the agent webhook and dashboard portal caused lock timeouts.
+                  Concurrent access to the SQLite database by the agent webhook and dashboard portal caused lock
+                  timeouts.
                 </p>
-                <p><strong>Solution:</strong> Structured connection pools with retry logic and enabled Write-Ahead Logging (WAL) mode in the database engine, ensuring smooth concurrency.</p>
+                <p><strong>Solution:</strong> Structured connection pools with retry logic and enabled Write-Ahead
+                  Logging (WAL) mode in the database engine, ensuring smooth concurrency.</p>
               </div>
             </div>
 
             <h3>📊 Interactive Process Flow</h3>
             <div class="schematic-box">
               <svg width="600" height="150" viewBox="0 0 600 150">
-                <rect x="10" y="35" width="130" height="70" rx="8" fill="var(--primary-glow)" stroke="var(--primary)" stroke-width="2"/>
-                <text x="75" y="65" font-family="var(--font-heading)" font-weight="600" font-size="12" fill="var(--primary)" text-anchor="middle">Agent (8080)</text>
-                <text x="75" y="80" font-family="var(--font-code)" font-size="9" fill="var(--text-muted)" text-anchor="middle">Pauses on $150 claim</text>
-                
-                <path d="M 140 70 L 190 70" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#arrow)" fill="none"/>
-                
-                <rect x="200" y="20" width="170" height="100" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
-                <text x="285" y="45" font-family="var(--font-heading)" font-weight="600" font-size="12" fill="var(--text-primary)" text-anchor="middle">SQLite Session Store</text>
-                <text x="285" y="65" font-family="var(--font-body)" font-size="9" fill="var(--text-muted)" text-anchor="middle">WAL Concurrency Mode</text>
-                <rect x="215" y="80" width="140" height="30" rx="4" fill="rgba(245,158,11,0.1)" stroke="var(--warning)" stroke-width="1"/>
-                <text x="285" y="98" font-family="var(--font-code)" font-size="9" fill="var(--warning)" text-anchor="middle">Serializes active state</text>
-                
-                <path d="M 370 70 L 420 70" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#arrow)" fill="none"/>
-                
-                <rect x="430" y="35" width="140" height="70" rx="8" fill="rgba(16,185,129,0.1)" stroke="var(--success)" stroke-width="2"/>
-                <text x="500" y="60" font-family="var(--font-heading)" font-weight="600" font-size="12" fill="var(--success)" text-anchor="middle">Dashboard (8081)</text>
-                <text x="500" y="75" font-family="var(--font-body)" font-size="9" fill="var(--text-muted)" text-anchor="middle">Manager Approves</text>
-                <text x="500" y="90" font-family="var(--font-code)" font-size="9" fill="var(--primary)" text-anchor="middle">Resumes run</text>
+                <rect x="10" y="35" width="130" height="70" rx="8" fill="var(--primary-glow)" stroke="var(--primary)"
+                  stroke-width="2" />
+                <text x="75" y="65" font-family="var(--font-heading)" font-weight="600" font-size="12"
+                  fill="var(--primary)" text-anchor="middle">Agent (8080)</text>
+                <text x="75" y="80" font-family="var(--font-code)" font-size="9" fill="var(--text-muted)"
+                  text-anchor="middle">Pauses on $150 claim</text>
+
+                <path d="M 140 70 L 190 70" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#arrow)"
+                  fill="none" />
+
+                <rect x="200" y="20" width="170" height="100" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" />
+                <text x="285" y="45" font-family="var(--font-heading)" font-weight="600" font-size="12"
+                  fill="var(--text-primary)" text-anchor="middle">SQLite Session Store</text>
+                <text x="285" y="65" font-family="var(--font-body)" font-size="9" fill="var(--text-muted)"
+                  text-anchor="middle">WAL Concurrency Mode</text>
+                <rect x="215" y="80" width="140" height="30" rx="4" fill="rgba(245,158,11,0.1)" stroke="var(--warning)"
+                  stroke-width="1" />
+                <text x="285" y="98" font-family="var(--font-code)" font-size="9" fill="var(--warning)"
+                  text-anchor="middle">Serializes active state</text>
+
+                <path d="M 370 70 L 420 70" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#arrow)"
+                  fill="none" />
+
+                <rect x="430" y="35" width="140" height="70" rx="8" fill="rgba(16,185,129,0.1)" stroke="var(--success)"
+                  stroke-width="2" />
+                <text x="500" y="60" font-family="var(--font-heading)" font-weight="600" font-size="12"
+                  fill="var(--success)" text-anchor="middle">Dashboard (8081)</text>
+                <text x="500" y="75" font-family="var(--font-body)" font-size="9" fill="var(--text-muted)"
+                  text-anchor="middle">Manager Approves</text>
+                <text x="500" y="90" font-family="var(--font-code)" font-size="9" fill="var(--primary)"
+                  text-anchor="middle">Resumes run</text>
               </svg>
             </div>
-            
+
             <div class="tech-pill-container">
               <span class="tech-pill">Gherkin BDD Specs</span>
               <span class="tech-pill">SQLite WAL Engine</span>
@@ -2111,39 +2316,46 @@
             <!-- Code Explorer -->
             <div class="code-explorer-box">
               <h4>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                </svg>
                 Key Code Files
               </h4>
               <div class="file-link-grid">
-                <a href="file:///g:/Kaggle/Kaggle/D5-Spec-Driven%20Production%20Grade%20Development/AuditSentry/expense_agent/agent.py" class="file-link-item">
+                <a href="file:///g:/Kaggle/Kaggle/D5-Spec-Driven%20Production%20Grade%20Development/AuditSentry/expense_agent/agent.py"
+                  class="file-link-item">
                   <div class="file-icon">⚡</div>
                   <div class="file-details">
                     <span class="file-name">agent.py</span>
                     <span class="file-desc">ADK workflow conditional execution graph</span>
                   </div>
                 </a>
-                <a href="file:///g:/Kaggle/Kaggle/D5-Spec-Driven%20Production%20Grade%20Development/AuditSentry/expense_agent/fast_api_app.py" class="file-link-item">
+                <a href="file:///g:/Kaggle/Kaggle/D5-Spec-Driven%20Production%20Grade%20Development/AuditSentry/expense_agent/fast_api_app.py"
+                  class="file-link-item">
                   <div class="file-icon">🌐</div>
                   <div class="file-details">
                     <span class="file-name">fast_api_app.py</span>
                     <span class="file-desc">FastAPI webhook receiver endpoint</span>
                   </div>
                 </a>
-                <a href="file:///g:/Kaggle/Kaggle/D5-Spec-Driven%20Production%20Grade%20Development/AuditSentry_frontend/main.py" class="file-link-item">
+                <a href="file:///g:/Kaggle/Kaggle/D5-Spec-Driven%20Production%20Grade%20Development/AuditSentry_frontend/main.py"
+                  class="file-link-item">
                   <div class="file-icon">💻</div>
                   <div class="file-details">
                     <span class="file-name">main.py</span>
                     <span class="file-desc">Uvicorn manager UI backend state resumption server</span>
                   </div>
                 </a>
-                <a href="file:///g:/Kaggle/Kaggle/D5-Spec-Driven%20Production%20Grade%20Development/AuditSentry/expense_agent/app_utils/services.py" class="file-link-item">
+                <a href="file:///g:/Kaggle/Kaggle/D5-Spec-Driven%20Production%20Grade%20Development/AuditSentry/expense_agent/app_utils/services.py"
+                  class="file-link-item">
                   <div class="file-icon">📁</div>
                   <div class="file-details">
                     <span class="file-name">services.py</span>
                     <span class="file-desc">SQLite shared WAL connection session provider</span>
                   </div>
                 </a>
-                <a href="file:///g:/Kaggle/Kaggle/D5-Spec-Driven%20Production%20Grade%20Development/AuditSentry_frontend/index.html" class="file-link-item">
+                <a href="file:///g:/Kaggle/Kaggle/D5-Spec-Driven%20Production%20Grade%20Development/AuditSentry_frontend/index.html"
+                  class="file-link-item">
                   <div class="file-icon">🕸️</div>
                   <div class="file-details">
                     <span class="file-name">index.html</span>
@@ -2160,10 +2372,10 @@
 
     <!-- TAB 3: DEVELOPER STORIES & REFLECTIONS -->
     <main id="tab-developer" class="tab-pane">
-      
+
       <!-- Developer Reflections -->
       <section class="story-section">
-        
+
         <div class="story-card">
           <div class="story-header">
             <h3>📖 What Vibe Coding Actually Means</h3>
@@ -2171,16 +2383,24 @@
           </div>
           <div class="story-content">
             <p>
-              In practice, "vibe coding" was not just about typing natural language prompts and hoping for the best. It felt like a continuous, collaborative dialogue with an AI coding agent, where our role shifted from writing boilerplate syntax to system architecture, context engineering, and validation checks.
+              In practice, "vibe coding" was not just about typing natural language prompts and hoping for the best. It
+              felt like a continuous, collaborative dialogue with an AI coding agent, where our role shifted from
+              writing boilerplate syntax to system architecture, context engineering, and validation checks.
             </p>
             <div class="story-quote">
-              "We transitioned from writing the code ourselves to orchestrating, observing, and safeguarding autonomous agent systems."
+              "We transitioned from writing the code ourselves to orchestrating, observing, and safeguarding autonomous
+              agent systems."
             </div>
             <p>
-              Where vibe coding accelerated us was in rapid prototyping. We were able to build canvas particle engines, OAuth upload tools, and compliance dashboard portals in a fraction of the traditional timeline. The agent managed API calls, css utility scripts, and environment setups. 
+              Where vibe coding accelerated us was in rapid prototyping. We were able to build canvas particle engines,
+              OAuth upload tools, and compliance dashboard portals in a fraction of the traditional timeline. The agent
+              managed API calls, css utility scripts, and environment setups.
             </p>
             <p>
-              However, vibe coding requires developer intervention when debugging. When the model generated code that caused database concurrency locks, memory leaks, or rendering glitches, we had to analyze the performance and provide specific correction prompts. We learned that prompting is most effective when guided by strict type definitions, structured schemas, and outcome-based assertions.
+              However, vibe coding requires developer intervention when debugging. When the model generated code that
+              caused database concurrency locks, memory leaks, or rendering glitches, we had to analyze the performance
+              and provide specific correction prompts. We learned that prompting is most effective when guided by strict
+              type definitions, structured schemas, and outcome-based assertions.
             </p>
           </div>
         </div>
@@ -2190,12 +2410,16 @@
           <div class="skills-header-row">
             <div>
               <h2 class="section-title" style="margin-bottom:0.25rem;">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                  <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
                 Skills Growth Tracker
               </h2>
-              <span class="section-subtitle" style="margin:0;">Toggle the slider below to see how our engineering skills evolved from Day 1 to Day 5.</span>
+              <span class="section-subtitle" style="margin:0;">Toggle the slider below to see how our engineering skills
+                evolved from Day 1 to Day 5.</span>
             </div>
-            
+
             <!-- Custom Toggle -->
             <div class="toggle-container" id="skills-toggle" onclick="toggleSkills()">
               <div class="toggle-slider"></div>
@@ -2216,39 +2440,50 @@
     <main id="tab-capstone" class="tab-pane">
       <section class="card capstone-hero">
         <h2 class="section-title">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+            <polyline points="2 17 12 22 22 17"></polyline>
+            <polyline points="2 12 12 17 22 12"></polyline>
+          </svg>
           Graduation Capstone: Trifecta Agent
         </h2>
-        <p class="section-subtitle">How our daily exercises built the foundation for a secure, production-grade student workspace portal.</p>
-        
+        <p class="section-subtitle">How our daily exercises built the foundation for a secure, production-grade student
+          workspace portal.</p>
+
         <div class="capstone-layout">
           <div class="capstone-details">
             <h3>🎓 Personalized AI Study Coach</h3>
             <p>
-              The five daily assignments we completed during this intensive course served as the building blocks for our graduation capstone project, <strong>Trifecta Agent</strong>.
+              The five daily assignments we completed during this intensive course served as the building blocks for our
+              graduation capstone project, <strong>Trifecta Agent</strong>.
             </p>
-            
+
             <div class="capstone-highlights">
               <div class="highlight-box">
                 <h5>📁 Day 1 & Day 2 foundations</h5>
-                <p>Day 1's canvas layouts power the student workspace dashboard, while Day 2's chunked OAuth streams upload compiled reports to Google Drive.</p>
+                <p>Day 1's canvas layouts power the student workspace dashboard, while Day 2's chunked OAuth streams
+                  upload compiled reports to Google Drive.</p>
               </div>
               <div class="highlight-box">
                 <h5>💼 Day 3 modular skill registry</h5>
-                <p>Saves context space by loading student tools (like validation rules) only when required, preventing API slowdowns.</p>
+                <p>Saves context space by loading student tools (like validation rules) only when required, preventing
+                  API slowdowns.</p>
               </div>
               <div class="highlight-box">
                 <h5>🛡️ Day 4 zero-trust filters</h5>
-                <p>Integrates Presidio PII scrubbers and pre-execution shell command hooks to run user code safely inside the sandbox.</p>
+                <p>Integrates Presidio PII scrubbers and pre-execution shell command hooks to run user code safely
+                  inside the sandbox.</p>
               </div>
               <div class="highlight-box">
                 <h5>⚙️ Day 5 state serialization</h5>
-                <p>Writes study session progress to SQLite, letting students pause exercises and resume after grading reviews.</p>
+                <p>Writes study session progress to SQLite, letting students pause exercises and resume after grading
+                  reviews.</p>
               </div>
             </div>
 
-            <a href="https://raw.githack.com/TheOrionGD/Trifecta-Agent/refs/heads/theoriongd/about.html" target="_blank" class="capstone-btn">
-              Explore Capstone Repository ↗
+            <a href="https://raw.githack.com/TheOrionGD/Trifecta-Agent/refs/heads/theoriongd/about.html" target="_blank"
+              class="capstone-btn">
+              Explore Capstone ↗
             </a>
           </div>
 
@@ -2262,19 +2497,23 @@
             <div class="mockup-content">
               <div class="mockup-title">Trifecta Coach API</div>
               <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:1rem;">Active Sessions Database</p>
-              
-              <div style="background:white; padding:0.75rem; border-radius:6px; text-align:left; border:1px solid var(--border-card); margin-bottom:0.75rem;">
+
+              <div
+                style="background:white; padding:0.75rem; border-radius:6px; text-align:left; border:1px solid var(--border-card); margin-bottom:0.75rem;">
                 <div style="display:flex; justify-content:space-between; margin-bottom:0.25rem;">
                   <span style="font-weight:600; font-size:0.75rem; color:var(--text-primary);">Session #804</span>
-                  <span style="font-size:0.7rem; padding:0.1rem 0.4rem; border-radius:3px; background:rgba(245,158,11,0.1); color:var(--warning); font-weight:600;">PAUSED</span>
+                  <span
+                    style="font-size:0.7rem; padding:0.1rem 0.4rem; border-radius:3px; background:rgba(245,158,11,0.1); color:var(--warning); font-weight:600;">PAUSED</span>
                 </div>
                 <div style="font-size:0.7rem; color:var(--text-muted);">Awaiting Instructor Review</div>
               </div>
-              
-              <div style="background:white; padding:0.75rem; border-radius:6px; text-align:left; border:1px solid var(--border-card);">
+
+              <div
+                style="background:white; padding:0.75rem; border-radius:6px; text-align:left; border:1px solid var(--border-card);">
                 <div style="display:flex; justify-content:space-between; margin-bottom:0.25rem;">
                   <span style="font-weight:600; font-size:0.75rem; color:var(--text-primary);">PII Filter Guard</span>
-                  <span style="font-size:0.7rem; padding:0.1rem 0.4rem; border-radius:3px; background:rgba(16,185,129,0.1); color:var(--success); font-weight:600;">ACTIVE</span>
+                  <span
+                    style="font-size:0.7rem; padding:0.1rem 0.4rem; border-radius:3px; background:rgba(16,185,129,0.1); color:var(--success); font-weight:600;">ACTIVE</span>
                 </div>
                 <div style="font-size:0.7rem; color:var(--text-muted);">Redacted: 2 Credit Cards, 1 SSN</div>
               </div>
@@ -2347,7 +2586,7 @@
       skillsData.forEach(skill => {
         const val = currentSkillState === 'before' ? skill.beforeVal : skill.afterVal;
         const lvl = currentSkillState === 'before' ? skill.beforeLvl : skill.afterLvl;
-        
+
         const card = document.createElement('div');
         card.className = 'skill-card';
         card.innerHTML = `
@@ -2389,10 +2628,11 @@
     }
 
     // Initialize
-    window.onload = function() {
+    window.onload = function () {
       populateSkills();
     };
   </script>
 
 </body>
+
 </html>
